@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر المحقق | التحقيق الجنائي والتحليل النفسي وكشف الكذب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'Cairo', 'sans-serif']
+          },
+          colors: {
+            dossier: {
+              bg: '#090f1d',
+              surface: '#111a2e',
+              card: '#162238',
+              border: '#253552',
+              gold: '#d4af37',
+              amber: '#f59e0b',
+              cyan: '#38bdf8',
+              emerald: '#10b981',
+              crimson: '#f43f5e'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at top right, #162440 0%, #090f1d 45%, #070b15 100%);
+      color: #e2e8f0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+    .gold-glow {
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 10px 30px -10px rgba(212, 175, 55, 0.16);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.65);
+    }
+    .nav-scroll::-webkit-scrollbar { height: 4px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.28s ease-out both; }
+    /* Eye-comfort warm light reading mode */
+    body.light-mode {
+      background: #f5f2eb;
+      color: #1e293b;
+    }
+    body.light-mode header {
+      background: rgba(245, 242, 235, 0.94) !important;
+      border-color: #ddd6c7 !important;
+    }
+    body.light-mode .bg-dossier-surface,
+    body.light-mode .bg-dossier-card,
+    body.light-mode .bg-slate-900\/90,
+    body.light-mode .bg-slate-900\/70 {
+      background: #ffffff !important;
+      border-color: #e2dacb !important;
+    }
+    body.light-mode .bg-dossier-bg,
+    body.light-mode .bg-dossier-bg\/80,
+    body.light-mode .bg-dossier-bg\/70,
+    body.light-mode .bg-dossier-bg\/60 {
+      background: #f1ede4 !important;
+      border-color: #dcd3c1 !important;
+    }
+    body.light-mode .text-white { color: #0f172a !important; }
+    body.light-mode .text-slate-200 { color: #1e293b !important; }
+    body.light-mode .text-slate-300 { color: #334155 !important; }
+    body.light-mode .text-slate-400 { color: #475569 !important; }
+    body.light-mode .border-dossier-border { border-color: #dcd3c1 !important; }
+    body.light-mode .text-dossier-gold { color: #9a6e0a !important; }
+    body.light-mode .text-dossier-cyan { color: #0369a1 !important; }
+    body.light-mode .text-dossier-emerald { color: #047857 !important; }
+    body.light-mode .text-amber-300,
+    body.light-mode .text-amber-200 { color: #92400e !important; }
+    body.light-mode .text-sky-300 { color: #0369a1 !important; }
+    body.light-mode .text-emerald-300 { color: #065f46 !important; }
+    body.light-mode .text-rose-300 { color: #9f1239 !important; }
+    body.light-mode .bg-slate-800 { background: #e8e2d5 !important; color: #1e293b !important; }
+    body.light-mode input, body.light-mode select, body.light-mode textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #d6ccba !important;
+    }
+    body.light-mode .gold-glow {
+      box-shadow: 0 0 0 1px rgba(154, 110, 10, 0.22), 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+    body.light-mode .tab-btn.bg-dossier-gold,
+    body.light-mode button.bg-dossier-gold {
+      background: #b8860b !important;
+      color: #ffffff !important;
+    }
+    body.light-mode .tab-btn.bg-dossier-gold i,
+    body.light-mode button.bg-dossier-gold i { color: #ffffff !important; }
+    body.light-mode .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-dossier-border/80 bg-dossier-bg/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/10 border border-dossier-gold/40 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-dossier-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <circle cx="12" cy="11" r="3"/>
+            <path d="M12 8v-2M12 16v-2M9 11H7M17 11h-2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+            مختبر المحقق <span class="text-dossier-gold">|</span> غرفة التشخيص الجنائي
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            مستوحى من ملف «بودكاست المحقق» — شهادة اللواء ضياء حسين ساهي الكناني (1989–2026)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="themeToggleBtn" title="تبديل وضع القراءة" class="px-3 py-1.5 rounded-lg bg-dossier-surface border border-dossier-border hover:border-dossier-gold flex items-center gap-1.5 text-slate-200 transition">
+          <i data-lucide="sun" class="w-4 h-4 text-dossier-gold"></i>
+          <span class="hidden sm:inline font-bold" id="themeToggleLabel">وضع نهاري</span>
+        </button>
+        <div class="px-3 py-1.5 rounded-lg bg-dossier-surface border border-dossier-border flex items-center gap-1.5">
+          <i data-lucide="award" class="w-4 h-4 text-dossier-gold"></i>
+          <span class="text-slate-300">النقاط:</span>
+          <strong id="globalScore" class="text-dossier-gold font-en">0</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-dossier-surface border border-dossier-border hidden sm:flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-dossier-emerald"></i>
+          <span class="text-slate-300">الحالات المحلولة:</span>
+          <strong id="globalSolved" class="text-dossier-emerald font-en">0/5</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 overflow-x-auto nav-scroll pb-2.5">
+      <button data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> النظرة العامة
+      </button>
+      <button data-tab="youtube" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="youtube" class="w-4 h-4"></i> مكتبة اليوتيوب والكورسات
+      </button>
+      <button data-tab="cases" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="search" class="w-4 h-4"></i> قضايا التحقيق
+      </button>
+      <button data-tab="liar" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="eye" class="w-4 h-4"></i> كشف الكذب
+      </button>
+      <button data-tab="psych" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="brain" class="w-4 h-4"></i> الاختبار النفسي
+      </button>
+      <button data-tab="notes" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+        <i data-lucide="book-open" class="w-4 h-4"></i> ملاحظات وبروتوكولات
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-16 space-y-6">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6 animate-fade">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-l from-dossier-card via-dossier-surface to-dossier-bg border border-dossier-border gold-glow p-5 sm:p-8 relative overflow-hidden">
+        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-dossier-gold border border-amber-500/30">
+              <span>FORENSIC DOSSIER // EP 01–05</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+              اكتشف الجريمة، اقرأ التناقض، وشخّص العقل خلف الحدث
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              منصة تفاعلية تطبيقية مبنية على تشريح 5 حلقات كاملة من بودكاست «المحقق» (274 دقيقة موثقة و35 قضية تشخيصية)، تدمج بين محاكاة التحقيق الجنائي، مختبر كشف الكذب والتضليل، الاختبار النفسي لشخصية المحقق، وأرشيف القواعد الذهبية والبروتوكولات.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="switchTab('youtube')" class="px-4 py-2.5 rounded-xl bg-dossier-gold hover:bg-amber-400 text-slate-950 text-sm font-extrabold flex items-center gap-2 transition">
+                <i data-lucide="youtube" class="w-4 h-4"></i> استوديو كورسات اليوتيوب
+              </button>
+              <button onclick="switchTab('cases')" class="px-4 py-2.5 rounded-xl bg-dossier-card hover:bg-slate-700 text-white border border-dossier-border text-sm font-bold flex items-center gap-2 transition">
+                <i data-lucide="play" class="w-4 h-4 text-dossier-gold"></i> ابدأ التحقيق الآن
+              </button>
+              <button onclick="switchTab('liar')" class="px-4 py-2.5 rounded-xl bg-dossier-card hover:bg-slate-700 text-white border border-dossier-border text-sm font-bold flex items-center gap-2 transition">
+                <i data-lucide="scan-eye" class="w-4 h-4 text-dossier-cyan"></i> تحدّي كشف الكاذب
+              </button>
+              <button onclick="switchTab('psych')" class="px-4 py-2.5 rounded-xl bg-dossier-card hover:bg-slate-700 text-white border border-dossier-border text-sm font-bold flex items-center gap-2 transition">
+                <i data-lucide="activity" class="w-4 h-4 text-dossier-emerald"></i> الاختبار النفسي
+              </button>
+            </div>
+          </div>
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-2 gap-3 shrink-0 lg:w-72">
+            <div class="rounded-xl bg-dossier-bg/80 border border-dossier-border p-4 text-center">
+              <div class="text-2xl font-extrabold text-white font-en">05</div>
+              <div class="text-xs text-slate-400 mt-0.5">حلقات محللة بالكامل</div>
+            </div>
+            <div class="rounded-xl bg-dossier-bg/80 border border-dossier-border p-4 text-center">
+              <div class="text-2xl font-extrabold text-dossier-gold font-en">35</div>
+              <div class="text-xs text-slate-400 mt-0.5">قضية وملفاً تشخيصياً</div>
+            </div>
+            <div class="rounded-xl bg-dossier-bg/80 border border-dossier-border p-4 text-center">
+              <div class="text-2xl font-extrabold text-dossier-cyan font-en">274</div>
+              <div class="text-xs text-slate-400 mt-0.5">دقيقة موثقة بالثانية</div>
+            </div>
+            <div class="rounded-xl bg-dossier-bg/80 border border-dossier-border p-4 text-center">
+              <div class="text-2xl font-extrabold text-dossier-emerald font-en">06</div>
+              <div class="text-xs text-slate-400 mt-0.5">بروتوكولات إصلاح</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-dossier-gold"></i>
+              توزيع القضايا الـ 35 حسب التصنيف التشخيصي
+            </h3>
+          </div>
+          <div class="relative h-64">
+            <canvas id="donutChart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-dossier-cyan"></i>
+              التوزيع المقارن لفئات التشخيص عبر الحلقات الخمس
+            </h3>
+          </div>
+          <div class="relative h-64">
+            <canvas id="stackedChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars Summary -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 card-hover cursor-pointer" onclick="switchTab('cases')">
+          <div class="w-9 h-9 rounded-lg bg-amber-500/15 text-dossier-gold flex items-center justify-center mb-3">
+            <i data-lucide="fingerprint" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">محاكاة اكتشاف الحالة</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">5 قضايا تفاعلية تفكك الأدلة المادية وأقوال المشتبه بهم لاكتشاف الفاعل الحقيقي والأسلوب العلمي.</p>
+        </div>
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 card-hover cursor-pointer" onclick="switchTab('liar')">
+          <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-dossier-crimson flex items-center justify-center mb-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">مختبر كشف الكاذب</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">6 تحديات لرصد التناقض بين الغطاء والوثيقة، السجلات المدنية، والرواية الزمنية.</p>
+        </div>
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 card-hover cursor-pointer" onclick="switchTab('psych')">
+          <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-dossier-emerald flex items-center justify-center mb-3">
+            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">التشخيص النفسي والأنماط</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">اختبار يحدد بروفايلك التحقيقي عبر 4 أبعاد، مع دليل أنماط التطرف الأربعة ونقاط ضعفها.</p>
+        </div>
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 card-hover cursor-pointer" onclick="switchTab('notes')">
+          <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-dossier-cyan flex items-center justify-center mb-3">
+            <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+          </div>
+          <h4 class="font-bold text-white text-sm">دفتر المحقق والقواعد</h4>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">ملاحظات موثقة من التقرير، البروتوكولات الـ 6 ثنائية اللغة، ودفتر خاص لحفظ تحليلاتك.</p>
+        </div>
+      </div>
+
+      <!-- Core Rule Banner -->
+      <div class="rounded-xl bg-slate-900/90 border-r-4 border-dossier-gold p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-dossier-gold mb-1">القاعدة الجنائية الذهبية (الحلقة 5 — 14:10)</div>
+          <p class="text-sm sm:text-base font-bold text-white">«ليس المهم اعتراف المتهم، المهم كيفية بناء القضية بالأدلة المادية غير القابلة للنقض.»</p>
+        </div>
+        <span class="text-xs text-slate-400 shrink-0 px-3 py-1.5 rounded-lg bg-dossier-surface border border-dossier-border">الدكتور اللواء ضياء حسين ساهي الكناني</span>
+      </div>
+    </section>
+
+    <!-- ==================== TAB: YOUTUBE COURSES & VIDEO STUDIO ==================== -->
+    <section id="tab-youtube" class="tab-panel hidden space-y-6 animate-fade">
+      <!-- Header -->
+      <div class="rounded-2xl bg-gradient-to-l from-dossier-card via-dossier-surface to-dossier-bg border border-dossier-border gold-glow p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+              <span>YouTube Forensic Library • يدعم 200 إلى 3,000+ فيديو</span>
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">استوديو كورسات اليوتيوب والتشريح رباعي الطبقات</h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              كل فيديو أو حلقة تتحول إلى بطاقة علمية مريحة للعين من 4 طبقات: <strong>القصة</strong>، <strong>الملخص</strong>، <strong>كشف الدلالة</strong>، و<strong>التحقيق الجنائي</strong> — مع بحث فوري وتصفّح سريع واستيراد جماعي لآلاف الفيديوهات (JSON / CSV).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="openAddVideoBtn" class="px-4 py-2.5 rounded-xl bg-dossier-gold hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> إضافة فيديو / تفريغ نصي
+            </button>
+            <label class="px-3.5 py-2.5 rounded-xl bg-dossier-card hover:bg-slate-700 border border-dossier-border text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2 cursor-pointer transition">
+              <i data-lucide="upload" class="w-4 h-4 text-dossier-cyan"></i> استيراد JSON / CSV
+              <input id="bulkImportInput" type="file" accept=".json,.csv" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Custom YouTube Search Launcher -->
+        <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-dossier-border/60">
+          <input id="ytCustomSearchInput" type="text" placeholder="ابحث عن أي كورس أو قضية في يوتيوب (مثال: التحقيق الجنائي، كشف الكذب، OSINT، لغة الجسد)..." class="flex-1 px-4 py-2.5 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+          <button id="ytCustomSearchBtn" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold flex items-center justify-center gap-2 transition shrink-0">
+            <i data-lucide="external-link" class="w-4 h-4"></i> افتح البحث على يوتيوب
+          </button>
+        </div>
+      </div>
+
+      <!-- YouTube Course Tracks -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="compass" class="w-4 h-4 text-dossier-gold"></i>
+            مسارات الكورسات الشاملة على يوتيوب (اضغط لفتح الكورس مباشرة)
+          </h3>
+          <span class="text-[11px] text-slate-400">8 مسارات تعليمية تغطي كل التخصصات</span>
+        </div>
+        <div id="ytTracksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- Library Filters & Stats Bar -->
+      <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+            <i data-lucide="library" class="w-4 h-4 text-dossier-cyan"></i>
+            مكتبة الملخصات والتشريح الجنائي:
+            <span id="ytTotalCount" class="px-2.5 py-0.5 rounded-lg bg-dossier-gold/20 text-dossier-gold font-en">0</span>
+            <span class="text-xs font-normal text-slate-400">عنصر محفوظ</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="ytFavFilterBtn" class="px-3 py-1.5 rounded-lg bg-dossier-bg border border-dossier-border text-xs font-bold text-slate-300 hover:border-dossier-gold flex items-center gap-1.5 transition">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i> المفضلة فقط
+            </button>
+            <button id="ytDownloadTemplateBtn" class="px-3 py-1.5 rounded-lg bg-dossier-bg border border-dossier-border text-xs font-bold text-slate-300 hover:border-dossier-cyan flex items-center gap-1.5 transition">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> قالب CSV للآلاف
+            </button>
+            <button id="ytExportLibBtn" class="px-3 py-1.5 rounded-lg bg-dossier-bg border border-dossier-border text-xs font-bold text-slate-300 hover:border-dossier-emerald flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> تصدير المكتبة
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="ytLibSearch" type="text" placeholder="بحث فوري داخل القصة أو الملخص أو الدلالة..." class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+          <select id="ytLibCategory" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white focus:outline-none focus:border-dossier-gold">
+            <option value="all">كل التصنيفات والكورسات</option>
+            <option value="بودكاست المحقق">بودكاست المحقق (رسمي)</option>
+            <option value="تحقيق جنائي">تحقيق جنائي ومسرح الجريمة</option>
+            <option value="كشف الكذب">كشف الكذب ولغة الجسد</option>
+            <option value="علم نفس جنائي">علم نفس جنائي وتحليل شخصيات</option>
+            <option value="طب شرعي وDNA">طب شرعي وDNA</option>
+            <option value="تمويل وأدلة مالية">تمويل خفي وغسيل أموال</option>
+            <option value="OSINT وتحري رقمي">OSINT وتحري رقمي</option>
+            <option value="كورسات عامة">كورسات عامة ومتنوعة</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Paginated 4-Layer Library Cards -->
+      <div id="ytLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Pagination Controls -->
+      <div id="ytPagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
+
+      <!-- Honest scale note -->
+      <div class="rounded-xl bg-dossier-bg/70 border border-dossier-border p-3.5 text-xs text-slate-400 leading-relaxed flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-dossier-cyan shrink-0 mt-0.5"></i>
+        <span>
+          <strong class="text-slate-200">ملاحظة مهمة:</strong> هذا التطبيق يعمل بالكامل داخل المتصفح، لذلك لا يستطيع سحب ترجمات مئات الفيديوهات من يوتيوب تلقائياً بدون خادم. لكنه مصمم لتحمّل وتنظيم وتصفية <strong>3,000+ فيديو</strong> بسرعة عالية عبر الإضافة اليدوية أو لصق التفريغ النصي أو الاستيراد الجماعي بملف <code>CSV</code> / <code>JSON</code>، مع روابط يوتيوب الرسمية لفتح أي حلقة أو كورس بضغطة واحدة.
+        </span>
+      </div>
+    </section>
+
+    <!-- Add Video / Transcript Analyzer Modal -->
+    <div id="addVideoModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-dossier-surface border border-dossier-border p-5 sm:p-6 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-dossier-border pb-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-dossier-gold"></i>
+            إضافة فيديو يوتيوب وتوليد تشريح رباعي الطبقات
+          </h3>
+          <button id="closeAddVideoBtn" class="px-2.5 py-1 rounded-lg bg-dossier-bg border border-dossier-border text-xs text-slate-300 hover:text-white">إغلاق</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="vmTitle" type="text" placeholder="عنوان الفيديو أو الحلقة *" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+          <input id="vmUrl" type="url" placeholder="رابط اليوتيوب (https://www.youtube.com/watch?v=...)" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" dir="ltr" />
+          <select id="vmCategory" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white focus:outline-none focus:border-dossier-gold">
+            <option value="تحقيق جنائي">تحقيق جنائي ومسرح الجريمة</option>
+            <option value="كشف الكذب">كشف الكذب ولغة الجسد</option>
+            <option value="علم نفس جنائي">علم نفس جنائي وتحليل شخصيات</option>
+            <option value="طب شرعي وDNA">طب شرعي وDNA</option>
+            <option value="تمويل وأدلة مالية">تمويل خفي وغسيل أموال</option>
+            <option value="OSINT وتحري رقمي">OSINT وتحري رقمي</option>
+            <option value="بودكاست المحقق">بودكاست المحقق (رسمي)</option>
+            <option value="كورسات عامة">كورسات عامة ومتنوعة</option>
+          </select>
+          <input id="vmChannel" type="text" placeholder="اسم القناة أو المحاضر" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+          <input id="vmDuration" type="text" placeholder="المدة (مثال: 45:20)" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+        </div>
+
+        <!-- Link-Only Auto Analysis Bar -->
+        <div class="rounded-xl bg-gradient-to-l from-amber-500/15 via-dossier-bg to-sky-500/10 border border-dossier-gold/50 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-dossier-gold flex items-center gap-1.5">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              وضع «الرابط فقط» — تحليل تلقائي شامل + لغة الجسد
+            </span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">بدون كتابة يدوية</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            الصق رابط اليوتيوب في الخانة بالأعلى، ثم اختر طريقة التحليل التلقائي:
+            إما عبر <strong>مفتاح Gemini API</strong> (يملأ لك القصة والملخص وكشف الدلالة ولغة الجسد والتحقيق الجنائي تلقائياً داخل التطبيق)، أو <strong>نسخ أمر جاهز</strong> لإرساله في الدردشة.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="vmApiKey" type="password" placeholder="مفتاح Gemini API (يُحفظ في متصفحك فقط، اختياري)" class="flex-1 px-3 py-2 rounded-xl bg-dossier-surface border border-dossier-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" dir="ltr" />
+            <button id="aiAnalyzeLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-dossier-gold hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition shrink-0">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> حلّل الرابط تلقائياً
+            </button>
+          </div>
+          <div id="aiAnalyzeStatus" class="hidden text-[11px] rounded-lg px-3 py-2 border"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-dossier-border/60">
+            <button id="copyPromptForChatBtn" type="button" class="px-3 py-1.5 rounded-lg bg-dossier-card hover:bg-slate-700 border border-dossier-border text-[11px] font-bold text-sky-300 flex items-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> نسخ أمر التحليل الفوري للدردشة (بدون مفتاح)
+            </button>
+            <button id="toggleManualBtn" type="button" class="text-[11px] text-slate-400 hover:text-dossier-gold underline transition">
+              إظهار/إخفاء لصق النص اليدوي
+            </button>
+          </div>
+        </div>
+
+        <div id="manualTranscriptBox" class="hidden rounded-xl bg-dossier-bg/80 border border-dossier-border p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-300">مساعد التلخيص السريع (اختياري): الصق نص التفريغ</span>
+            <button id="autoExtractBtn" type="button" class="px-3 py-1 rounded-lg bg-dossier-gold/20 hover:bg-dossier-gold/30 text-dossier-gold border border-dossier-gold/40 text-xs font-bold transition">
+              توزيع ذكي على الطبقات الـ 4
+            </button>
+          </div>
+          <textarea id="vmTranscript" rows="3" placeholder="الصق نص الفيديو أو النقاط الرئيسية وسيتم توزيعها تلقائياً..." class="w-full px-3 py-2 rounded-xl bg-dossier-surface border border-dossier-border text-xs text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-[11px] font-bold text-amber-300 mb-1 block">1. القصة (Story / Case)</label>
+            <textarea id="vmStory" rows="2" placeholder="ماذا حدث في الفيديو؟" class="w-full px-3 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-xs text-white focus:outline-none focus:border-dossier-gold"></textarea>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-sky-300 mb-1 block">2. الملخص (Summary)</label>
+            <textarea id="vmSummary" rows="2" placeholder="أهم 2–3 أفكار في الفيديو" class="w-full px-3 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-xs text-white focus:outline-none focus:border-dossier-gold"></textarea>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-rose-300 mb-1 block">3. كشف الدلالة ولغة الجسد (Body Language &amp; Cue)</label>
+            <textarea id="vmCue" rows="2" placeholder="الدلالة النفسية أو الإشارة المخفية أو المغالطة" class="w-full px-3 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-xs text-white focus:outline-none focus:border-dossier-gold"></textarea>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-emerald-300 mb-1 block">4. التحقيق الجنائي (Forensic Takeaway)</label>
+            <textarea id="vmForensic" rows="2" placeholder="الدليل المادي، الثغرة، أو القاعدة العملية" class="w-full px-3 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-xs text-white focus:outline-none focus:border-dossier-gold"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="saveVideoBtn" class="px-5 py-2.5 rounded-xl bg-dossier-gold hover:bg-amber-400 text-slate-950 text-sm font-extrabold flex items-center gap-2 transition">
+            <i data-lucide="save" class="w-4 h-4"></i> حفظ في المكتبة
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Full 4-Layer Reader Modal -->
+    <div id="readerModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div id="readerModalBody" class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-dossier-surface border border-dossier-border p-5 sm:p-6 space-y-5 shadow-2xl"></div>
+    </div>
+
+    <!-- ==================== TAB 2: INVESTIGATION CASES ==================== -->
+    <section id="tab-cases" class="tab-panel hidden space-y-5 animate-fade">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">غرفة التحقيق التفاعلية (5 قضايا محاكاة)</h2>
+          <p class="text-xs sm:text-sm text-slate-400">افحص الأدلة، استجوب المشتبه بهم، ثم حدّد الفاعل أو السبب الحقيقي والأسلوب التحقيقي الصحيح.</p>
+        </div>
+        <span class="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 rounded-lg self-start">
+          محاكاة تعليمية مستوحاة من منهجية التقرير
+        </span>
+      </div>
+
+      <div id="caseSelector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div id="activeCaseContainer" class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 sm:p-6"></div>
+    </section>
+
+    <!-- ==================== TAB 3: LIE DETECTION LAB ==================== -->
+    <section id="tab-liar" class="tab-panel hidden space-y-6 animate-fade">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">مختبر كشف الكاذب والتضليل التحقيقي</h2>
+          <p class="text-xs sm:text-sm text-slate-400">تعلّم رصد التناقض في الوثائق، الزمن، والسلوك البشري بدلاً من الاعتماد على التخمين أو الإكراه.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-dossier-card border border-dossier-border text-slate-300">
+            الدقة الحالية: <strong id="liarAccuracy" class="text-dossier-cyan font-en">0/6</strong>
+          </span>
+          <button id="resetLiarBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-dossier-border text-slate-200 transition">
+            إعادة التحدي
+          </button>
+        </div>
+      </div>
+
+      <div id="liarChallengeBox" class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 sm:p-6"></div>
+
+      <!-- Verification Principles -->
+      <div class="space-y-3">
+        <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-dossier-emerald"></i>
+          قواعد التحقق العملي لكشف الكذب (من التقرير الموثق)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="lieRulesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PSYCHOLOGICAL TEST & ARCHETYPES ==================== -->
+    <section id="tab-psych" class="tab-panel hidden space-y-6 animate-fade">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">مختبر الاختبار النفسي والأنماط السلوكية</h2>
+          <p class="text-xs sm:text-sm text-slate-400">اكتشف نمطك كمحقق، واستكشف مصفوفة أنماط التطرف الأربعة ونقاط ضعفها داخل غرف الاستجواب.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-dossier-bg border border-dossier-border p-1 text-xs font-bold">
+          <button id="subPsychQuiz" class="px-3.5 py-2 rounded-lg transition bg-dossier-gold text-slate-950">اختبار شخصية المحقق</button>
+          <button id="subPsychArchetypes" class="px-3.5 py-2 rounded-lg transition text-slate-300 hover:text-white">أنماط التطرف الأربعة</button>
+        </div>
+      </div>
+
+      <div id="psychQuizPanel" class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 sm:p-6"></div>
+      <div id="psychArchetypesPanel" class="hidden space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: NOTES, PROTOCOLS & NOTEBOOK ==================== -->
+    <section id="tab-notes" class="tab-panel hidden space-y-6 animate-fade">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">ملاحظات التحقيق، البروتوكولات الـ 6، ودفتر المحقق</h2>
+          <p class="text-xs sm:text-sm text-slate-400">أرشيف منظم للقضايا المرجعية، البروتوكولات التنفيذية، مع دفتر ملاحظات شخصي قابل للحفظ والتصدير.</p>
+        </div>
+        <div class="inline-flex rounded-xl bg-dossier-bg border border-dossier-border p-1 text-xs font-bold">
+          <button id="subNotesArchive" class="px-3 py-1.5 rounded-lg transition bg-dossier-gold text-slate-950">ملاحظات التقرير</button>
+          <button id="subNotesProtocols" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">البروتوكولات الـ 6</button>
+          <button id="subNotesSources" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">المصادر العالمية</button>
+          <button id="subNotesMyBook" class="px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white">دفتري الشخصي</button>
+        </div>
+      </div>
+
+      <!-- Archive Subpanel -->
+      <div id="notesArchivePanel" class="space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="archiveSearch" type="text" placeholder="ابحث في الملاحظات (مثال: 502، DNA، سامراء، البطاقة التموينية)..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+          <select id="archiveCategory" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white focus:outline-none focus:border-dossier-gold">
+            <option value="all">كل التصنيفات</option>
+            <option value="threat">تهديد استراتيجي حرج</option>
+            <option value="tactic">تكتيك استخباراتي/نفسي</option>
+            <option value="forensic">دلالة جنائية موثقة</option>
+            <option value="gap">ثغرة مؤسساتية/قانونية</option>
+          </select>
+        </div>
+        <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Protocols Subpanel -->
+      <div id="notesProtocolsPanel" class="hidden space-y-4">
+        <div class="flex items-center justify-end">
+          <button id="toggleLangBtn" class="px-3.5 py-1.5 rounded-lg bg-dossier-card border border-dossier-border text-xs font-bold text-dossier-gold hover:border-dossier-gold transition">
+            عرض بالعربية والإنجليزية معاً
+          </button>
+        </div>
+        <div id="protocolsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Global Sources Subpanel -->
+      <div id="notesSourcesPanel" class="hidden space-y-5 animate-fade">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+          <!-- Chart card -->
+          <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2 mb-1">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-dossier-gold"></i>
+                دقة كشف الكذب وفق الدراسات العلمية المحكّمة
+              </h3>
+              <p class="text-xs text-slate-400 mb-3">مقارنة بين التخمين السلوكي (Bond &amp; DePaulo, 2006) وتقنية الاستخدام الاستراتيجي للأدلة (Hartwig et al., 2006).</p>
+            </div>
+            <div class="relative h-60">
+              <canvas id="sueChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Comparison Table card -->
+          <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 overflow-x-auto">
+            <h3 class="text-base font-bold text-white flex items-center gap-2 mb-3">
+              <i data-lucide="scale" class="w-4 h-4 text-dossier-cyan"></i>
+              النموذج التقليدي مقابل المعيار العلمي العالمي
+            </h3>
+            <table class="w-full text-xs text-right border-collapse min-w-[340px]">
+              <thead>
+                <tr class="border-b border-dossier-border text-dossier-gold">
+                  <th class="py-2 pl-2 font-bold">المحور</th>
+                  <th class="py-2 px-2 font-bold text-rose-300">الاستجواب التقليدي</th>
+                  <th class="py-2 pr-2 font-bold text-emerald-300">Méndez &amp; PEACE</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dossier-border/60 text-slate-200">
+                <tr>
+                  <td class="py-2.5 pl-2 font-bold text-white">الهدف</td>
+                  <td class="py-2.5 px-2 text-slate-300">انتزاع اعتراف أو إقرار</td>
+                  <td class="py-2.5 pr-2">جمع معلومات دقيقة وموثوقة</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pl-2 font-bold text-white">الفرضية</td>
+                  <td class="py-2.5 px-2 text-slate-300">افتراض الإدانة مسبقاً</td>
+                  <td class="py-2.5 pr-2">اختبار مفتوح لجميع الفرضيات</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pl-2 font-bold text-white">الآلية النفسية</td>
+                  <td class="py-2.5 px-2 text-slate-300">القلق والعزل والضغط</td>
+                  <td class="py-2.5 pr-2">الاستماع النشط وبناء الألفة</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pl-2 font-bold text-white">الأسئلة</td>
+                  <td class="py-2.5 px-2 text-slate-300">مغلقة وإيحائية</td>
+                  <td class="py-2.5 pr-2">مفتوحة (أخبرني، اشرح، صف)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pl-2 font-bold text-white">عرض الأدلة</td>
+                  <td class="py-2.5 px-2 text-slate-300">مواجهة مبكرة أو تهويل</td>
+                  <td class="py-2.5 pr-2">استخدام استراتيجي بعد الرواية (SUE)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="globalSourcesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Personal Notebook Subpanel -->
+      <div id="notesMyBookPanel" class="hidden space-y-5">
+        <div class="rounded-2xl bg-dossier-surface border border-dossier-border p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-dossier-gold"></i>
+            إضافة ملاحظة تحقيق جديدة
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="noteTitle" type="text" placeholder="عنوان الملاحظة أو الحالة" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold" />
+            <select id="noteTag" class="px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white focus:outline-none focus:border-dossier-gold">
+              <option value="دليل مادي">دليل مادي</option>
+              <option value="ملاحظة نفسية">ملاحظة نفسية</option>
+              <option value="تناقض / كذب">تناقض / كذب</option>
+              <option value="فرضية">فرضية</option>
+            </select>
+          </div>
+          <textarea id="noteBody" rows="3" placeholder="اكتب تفاصيل المشاهدة، الدليل، التوقيت، أو الاستنتاج الأولي..." class="w-full px-3.5 py-2 rounded-xl bg-dossier-bg border border-dossier-border text-sm text-white placeholder-slate-500 focus:outline-none focus:border-dossier-gold"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="saveNoteBtn" class="px-4 py-2 rounded-xl bg-dossier-gold hover:bg-amber-400 text-slate-950 text-sm font-extrabold flex items-center gap-2 transition">
+              <i data-lucide="save" class="w-4 h-4"></i> حفظ في الدفتر
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="exportNotesBtn" class="px-3 py-2 rounded-xl bg-dossier-card hover:bg-slate-700 border border-dossier-border text-xs font-bold text-slate-200 flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> تصدير JSON
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="personalNotesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toastBox" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    // ===================== STATE =====================
+    const STORAGE_KEY_NOTES = 'muhaqqiq_lab_notes_v1';
+    const STORAGE_KEY_PROGRESS = 'muhaqqiq_lab_progress_v1';
+    const STORAGE_KEY_YTLIB = 'muhaqqiq_lab_ytlib_v1';
+    const STORAGE_KEY_THEME = 'muhaqqiq_lab_theme_v1';
+
+    let state = {
+      activeTab: 'overview',
+      selectedCaseId: 'c1',
+      unlockedClues: { c1: [0], c2: [0], c3: [0], c4: [0], c5: [0] },
+      solvedCases: {},
+      score: 0,
+      liarIndex: 0,
+      liarAnswers: {},
+      psychStep: 0,
+      psychScores: { rapport: 0, epistemic: 0, forensic: 0, composure: 0 },
+      psychAnswers: [],
+      psychDone: false,
+      protocolMode: 'bilingual',
+      personalNotes: [],
+      customVideos: [],
+      ytFavs: {},
+      ytFavOnly: false,
+      ytPage: 1,
+      ytPerPage: 10,
+      lightMode: false
+    };
+
+    try {
+      const savedProg = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || 'null');
+      if (savedProg) {
+        state.solvedCases = savedProg.solvedCases || {};
+        state.score = savedProg.score || 0;
+      }
+      const savedNotes = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES) || 'null');
+      if (Array.isArray(savedNotes)) state.personalNotes = savedNotes;
+      const savedYt = JSON.parse(localStorage.getItem(STORAGE_KEY_YTLIB) || 'null');
+      if (savedYt) {
+        if (Array.isArray(savedYt.customVideos)) state.customVideos = savedYt.customVideos;
+        if (savedYt.ytFavs && typeof savedYt.ytFavs === 'object') state.ytFavs = savedYt.ytFavs;
+      }
+      state.lightMode = localStorage.getItem(STORAGE_KEY_THEME) === 'light';
+    } catch (e) {}
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify({
+          solvedCases: state.solvedCases,
+          score: state.score
+        }));
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(state.personalNotes));
+        localStorage.setItem(STORAGE_KEY_YTLIB, JSON.stringify({
+          customVideos: state.customVideos,
+          ytFavs: state.ytFavs
+        }));
+        localStorage.setItem(STORAGE_KEY_THEME, state.lightMode ? 'light' : 'dark');
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = 'gold') {
+      const box = document.getElementById('toastBox');
+      const colors = {
+        gold: 'border-dossier-gold/60 bg-slate-900/95 text-amber-200',
+        success: 'border-emerald-500/60 bg-emerald-950/95 text-emerald-100',
+        danger: 'border-rose-500/60 bg-rose-950/95 text-rose-100'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-bold shadow-xl animate-fade ${colors[type] || colors.gold}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // ===================== DATA (GROUNDED IN PDF) =====================
+    const CASES = [
+      {
+        id: 'c1',
+        title: 'لغز السيارة المفخخة والمقود',
+        badge: 'فحص جنائي (DNA)',
+        sourceRef: 'مستوحاة من القضية 14 — الحلقة 2',
+        difficulty: 'متوسط',
+        summary: 'انفجرت مركبة قرب مبنى رسمي وتفحّمت الجثة بالكامل. التقدير الأولي للضباط في المسرح رجّح أن السائق «أفريقي الجنسية» بسبب لون التفحّم، فيما ادّعى شاهد أن السيارة مسروقة من سائق أجرة بريء.',
+        clues: [
+          { label: 'التقدير البصري الأولي', detail: 'الجثة متفحمة بالكامل ولا يمكن التعرف عليها بالملامح؛ التسرع في الشكل الخارجي يؤدي لخطأ فادح.' },
+          { label: 'تحليل أنسجة المقود (الستيرن)', detail: 'رُفعت بقايا أنسجة دقيقة عالقة بمقود القيادة وحُلّل الـ DNA فطابق قاعدة بيانات موقوفين عابرين للحدود (لا السائق المبلّغ عن سرقة سيارته).' },
+          { label: 'بصمة المواد المتفجرة (MO)', detail: 'المتفجرات مكوّنة من «خياطة سمنت» مع مادة «اليوريا» وقذائف مدفعية، وهي نفس البصمة الفنية لخبير متفجرات محدد.' }
+        ],
+        suspects: [
+          { name: 'سائق الأجرة المبلّغ عن سرقة مركبته', stmt: '«سيارتي انسرقت قبل ساعتين، وتواصلت مع المركز فوراً.»' },
+          { name: 'العنصر المتهم بالارتباط بخلية التفجير', stmt: '«لا علاقة لي بالموقع ولا أعرف نوع المادة المستخدمة.»' }
+        ],
+        question: 'ما هو الدليل القاطع الذي يحسم هوية الفاعل الفعلي ويُميّزه عن الضحية العرضية؟',
+        options: [
+          { id: 'a', text: 'الاعتماد على شكل التفحّم ولون الجثة في مسرح الحادث' },
+          { id: 'b', text: 'فحص بقايا الأنسجة وDNA المقود (الستيرن) مع بصمة المواد المتفجرة' },
+          { id: 'c', text: 'توقيف سائق الأجرة فوراً بمادة الاشتباه حتى يعترف' }
+        ],
+        correct: 'b',
+        explanation: 'في الانفجارات الكبرى يُعد فحص الـ DNA العالق بالمقود دليلاً علمياً قاطعاً يميّز السائق الانتحاري عن الضحية العرضية، بينما يربط أسلوب تجهيز المتفجرات (بصمة المواد) الحادث بالخلية المخططة (القضية 14).'
+      },
+      {
+        id: 'c2',
+        title: 'نقطة التفتيش والهوية المتناقضة',
+        badge: 'كشف التغطية',
+        sourceRef: 'مستوحاة من القضية 22 — الحلقة 3',
+        difficulty: 'سهل–متوسط',
+        summary: 'في ليلة بلا كهرباء عند سيطرة بدائية خارج المدينة، أوقف شرطي مركبة «بيك أب» محمّلة بأغنام يقودها رجل يرتدي دشداشة بملامح بدوية هادئة. عند طلب الهوية لاحظ الشرطي تفصيلاً واحداً أثار ارتيابه.',
+        clues: [
+          { label: 'فحص الهوية على ضوء الفانوس', detail: 'صورة الرجل في الهوية ببدلة رسمية ورباط عنق أنيق، بينما هيئته الميدانية ومهنته المزعومة كمربّي ماشية لا تطابقها أبداً.' },
+          { label: 'السلوك الانفعالي المفاجئ', detail: 'بمجرد أن أطال الشرطي النظر في الهوية، فسّر السائق ذلك على أنه «انكشاف كامل» ونزل مسرعاً بحالة ذعر.' },
+          { label: 'بروتوكول التحقق المزدوج', detail: 'بعد الحادث، رفض القائد إعلان الهوية بناءً على اتصال هاتفي فقط، وأصرّ على مطابقة البصمات الحيوية + التعرف البصري من قريب موثوق.' }
+        ],
+        suspects: [
+          { name: 'صاحب المركبة المزعوم (تاجر ماشية)', stmt: '«أنا فلاح بسيط رايح للسوق، لا تضيّع وقتي.»' }
+        ],
+        question: 'ما هي الثغرة الحاسمة التي أسقطت غطاء المشتبه به قبل أي تقنية حديثة؟',
+        options: [
+          { id: 'a', text: 'تناقض الغطاء مع الوثيقة (Cover-Document Mismatch) مع ذعر مفرط' },
+          { id: 'b', text: 'لون المركبة ونوع الأغنام المحمّلة' },
+          { id: 'c', text: 'الاكتفاء بالبلاغ الهاتفي لإعلان النتيجة فوراً' }
+        ],
+        correct: 'a',
+        explanation: 'الثغرة القاتلة هي «التناقض بين الغطاء الميداني والوثيقة الرسمية» مدعومة باليقظة البشرية الفطرية، ثم يليها «بروتوكول التحقق المزدوج» (البصمات + التعرف البصري) قبل أي إعلان رسمي (القضية 22).'
+      },
+      {
+        id: 'c3',
+        title: 'التضليل باللهجة المحلية والعنوان الوهمي',
+        badge: 'كسر التضليل',
+        sourceRef: 'مستوحاة من القضية 28 — الحلقة 4',
+        difficulty: 'متوسط',
+        summary: 'ضُبط شاب مصاب يتحدث اللهجة العراقية بطلاقة تامة، وقدّم عنواناً كاملاً في محافظة أخرى مدّعياً أن إصابته عرضية وراجع مستشفى عاماً بها. تبيّن أنه يتبع «كتيّب تضليل» لمواجهة المحققين.',
+        clues: [
+          { label: 'فحص الشاشة — السجل المدني', detail: 'عند إدخال اسمه الكامل وعنوانه في قاعدة بيانات «البطاقة التموينية» أمام عينيه، لم يظهر أي سجل مطابق له في العراق.' },
+          { label: 'فحص الفيديو الدعائي (عكسياً)', detail: 'خلفية الفيديو المضبوط تحتوي على «براميل بلاستيكية» مميزة تُباع في منطقة محددة، ما كشف مسرح التحضير الفعلي.' },
+          { label: 'ثغرة المستشفى', detail: 'علاجه وخروجه من قسم الطوارئ بلا بصمة إلكترونية مربوطة بقاعدة البيانات الجنائية سمح له بالتواري مؤقتاً.' }
+        ],
+        suspects: [
+          { name: 'المصاب ذو اللهجة المتقنة', stmt: '«أنا مواطن من الأنبار وهذي بياناتي الكاملة، إصابتي حادث عرضي.»' }
+        ],
+        question: 'ما هو الإجراء الأسرع والأقوى لكسر كتيّب التضليل الذهني لدى المشتبه به؟',
+        options: [
+          { id: 'a', text: 'إجباره على الاعتراف تحت الضغط البدني لساعات' },
+          { id: 'b', text: 'مواجهته مباشرة بالدليل الرقمي القاطع من قواعد البيانات المدنية (البطاقة التموينية)' },
+          { id: 'c', text: 'تصديقه لأنه يتقن اللهجة المحلية بطلاقة' }
+        ],
+        correct: 'b',
+        explanation: 'المواجهة الهادئة بالدليل الرقمي من السجلات المدنية تسقط فوراً «وهم التفوق الذهني» لدى المتهم المدرّب على التضليل خلال دقائق، دون أي حاجة للإكراه (القضية 28).'
+      },
+      {
+        id: 'c4',
+        title: 'فك شفرة المشتبه به الصامت',
+        badge: 'استجواب نفسي',
+        sourceRef: 'مستوحاة من القضية 29 — الحلقة 4',
+        difficulty: 'صعب',
+        summary: 'قُبض مصادفة على عنصر قيادي خطير، وكان مهيّأً نفسياً للتعذيب والقسوة الشديدة لدرجة أنه يرفض البوح بأي اسم أو خريطة خلايا. القاضي المختص تعرّف على هويته من ملفه السري.',
+        clues: [
+          { label: 'توقع المتهم المسبق', detail: 'المشتبه به يدخل الغرفة متوقعاً صراخاً وضرباً، ما يفعّل آليات الدفاع النفسي والعناد لديه.' },
+          { label: 'كسر التوقع الإيجابي', detail: 'أحضر المحقق شقيق المتهم الموقوف بأمان، وأعدّ لهما وجبة عشاء هادئة بكرامة دون تهديد أو شتم.' },
+          { label: 'أمن الموقف (العزل)', detail: 'الملاحظة الأمنية الموازية تؤكد ضرورة عزل القيادات الخطرة عن الموقوفين الجنائيين العاديين لمنع التجنيد أو التمرد.' }
+        ],
+        suspects: [
+          { name: 'القيادي المعتقل مصادفة', stmt: '«لا تحاولون وياي، ما راح أحچي ولا حرف.»' }
+        ],
+        question: 'أي استراتيجية استجواب تحقق اختراقاً استراتيجياً مع هذا النوع من الموقوفين؟',
+        options: [
+          { id: 'a', text: 'التعذيب والصراخ لإبقائه تحت الضغط' },
+          { id: 'b', text: 'الصدمة الإيجابية العكسية وبناء الألفة الإنسانية (Rapport-Based)' },
+          { id: 'c', text: 'دمجه مع السجناء العاديين لمراقبته' }
+        ],
+        correct: 'b',
+        explanation: 'نظرية «الصدمة الإيجابية العكسية» تقلب توقعات المتهم السلبية بزاوية 180 درجة، فتعطّل آلياته الدفاعية وتفتح باب الاعتراف الكامل الطوعي، بينما يُعد عزل القيادات شرطاً أمنياً لمنع التطرف الداخلي (القضية 29).'
+      },
+      {
+        id: 'c5',
+        title: 'معرض السيارات والذاكرة المنسية',
+        badge: 'تمويل خفي',
+        sourceRef: 'مستوحاة من القضية 32 — الحلقة 5',
+        difficulty: 'صعب',
+        summary: 'توقف تدفق الحوالات البنكية المشبوهة بعد تشديد الرقابة المصرفية، لكن خلية إجرامية ما زالت تموّل عمليات مكلفة. بعد 5 سنوات ظهر شخص يدير معرض سيارات فارهة وراجع دائرة حكومية لاستخراج جواز سفر.',
+        clues: [
+          { label: 'الالتفاف عبر التجارة', detail: 'تحويل 300 ألف دولار إلى سيارات دفع رباعي تُشترى من دولة مجاورة وتُشحن للمعرض وتُباع محلياً لتتحول إلى سيولة نقدية.' },
+          { label: 'مذكرة القبض الكامنة (Dormant Warrant)', detail: 'المذكرة المسجّلة إلكترونياً قبل 5 سنوات ظلّت مربوطة بدائرة الجوازات فأوقفته فور مراجعته دون رصاصة واحدة.' },
+          { label: 'وهم الأمان الزمني', detail: 'بعد سنوات من الاندماج كتاجر عادي، يتآكل حذر المطلوب فيظن أن الدولة نسيت ملفه.' }
+        ],
+        suspects: [
+          { name: 'صاحب معرض السيارات الفارهة', stmt: '«شغلي كله بيع وشراء سيارات، راجعت الجوازات أسافر أتعالج.»' }
+        ],
+        question: 'ما هو المسار التحقيقي والمؤسساتي الذي أسقط هذه الشبكة المالية بالكامل؟',
+        options: [
+          { id: 'a', text: 'مراقبة الحوالات البنكية (سويفت) فقط' },
+          { id: 'b', text: 'تتبع التمويل القائم على التجارة + ربط المذكرات الكامنة بالجوازات والمنافذ' },
+          { id: 'c', text: 'إغلاق ملفات المطلوبين بعد مرور 3 سنوات' }
+        ],
+        correct: 'b',
+        explanation: 'تجفيف التمويل يتطلب مراقبة السلع عالية القيمة (السيارات، الذهب، الآثار) وليس البنوك وحدها، كما تمثّل قواعد البيانات التراكمية المربوطة بالجوازات «فخاً صامتاً» يسقط الهاربين بعد سنوات (القضية 32).'
+      }
+    ];
+
+    const LIAR_SCENARIOS = [
+      {
+        id: 'l1',
+        title: 'بيان التغطية في السيطرة',
+        statement: '«أنا أشتغل بتجارة المواشي من عشر سنوات، وطالع بهذي الشاحنة حتى أبيعها في السوق.»',
+        cueText: 'فحص الهوية: الصورة الرسمية ببدلة ورباط عنق لا تطابق الهيئة البدوية؛ والسائق بدأ يرتجف ويهمّ بالنزول فور تدقيق الشرطي.',
+        isDeceptive: true,
+        cueOptions: ['تناقض الغطاء مع الوثيقة والذعر المفرط', 'تأخر الشاحنة بسبب الزحام', 'وجود أغنام سليمة في الصندوق'],
+        correctCue: 0,
+        rule: 'مفارقة الإخفاء المفرط: حين يتناقض مظهر الشخص الميداني مع وثائقه الرسمية وتظهر عليه علامات ذعر غير متناسبة مع تفتيش روتيني، يجب التفعيل الفوري لإجراء التحقق المزدوج (القضية 22).'
+      },
+      {
+        id: 'l2',
+        title: 'إفادة المواطن من قاعدة البيانات',
+        statement: '«اسمي الكامل وعنواني في الرمادي، وأهلي مستلمين الحصة التموينية هناك هذا الشهر.»',
+        cueText: 'التحقق الرقمي: عند البحث الفوري في قاعدة بيانات البطاقة التموينية، لم يُعثر على أي اسم أو عنوان مطابق إطلاقاً.',
+        isDeceptive: true,
+        cueOptions: ['انعدام السجل في البيانات المدنية الرسمية', 'وضوح نبرة الصوت المحلية', 'ذكر اسم مدينة معروفة'],
+        correctCue: 0,
+        rule: 'كسر التضليل بالسجل المدني: لا تنخدع بطلاقة اللهجة. الدليل الرقمي من السجلات الرسمية يسقط التضليل خلال دقائق (القضية 28).'
+      },
+      {
+        id: 'l3',
+        title: 'الإقرار بحدود المعرفة في التحقيق',
+        statement: '«بالنسبة للتفجير الأول عندي الأدلة والموقوفين، أما التفجير الثاني فلغزه لم يُحسم بالكامل لحد الآن، وأعتذر عن المعلومة غير الدقيقة في الإفادة السابقة.»',
+        cueText: 'الفحص الإبستمولوجي: الشاهد يفصل بدقة بين الواقعة المثبتة والفرضية، ويصحّح اسماً ثانوياً طوعاً لتبرئة شخص غير متورط.',
+        isDeceptive: false,
+        cueOptions: ['التصحيح الطوعي وفصل الدليل عن الفرضية (علامة صدق)', 'محاولة إخفاء تفاصيل أساسية', 'اختلاق نظرية مؤامرة لتغطية النقص'],
+        correctCue: 0,
+        rule: 'معيار «التصحيح الاستدراكي الطوعي»: اعتراف المتحدث بمحدودية معرفته وتصحيح خطأ ثانوي طوعاً—خصوصاً لتبرئة غير المتورط—أقوى قرينة على النزاهة والصدق (القضية 35).'
+      },
+      {
+        id: 'l4',
+        title: 'الادعاء بالانتماء الجاهز للجهة الأشهر',
+        statement: '«كل عمليات الخطف اللي صارت في المنطقة نفذتها نفس المجموعة الأكبر وبنفس الأسلوب.»',
+        cueText: 'التحليل المقارن: المجموعة الكبرى نفت مسؤوليتها عن إحدى العمليات، وظهرت مقابلة تلفزيونية عابرة قادت لخلية مختلفة تماماً تتبعها سيدة تترجم للرهائن.',
+        isDeceptive: true,
+        cueOptions: ['خطأ التسرع في الإسناد والتعميم الاستخباراتي', 'وجود تشابه طفيف في التوقيت', 'صمت بعض الشهود'],
+        correctCue: 0,
+        rule: 'خطأ الإسناد (Attribution Error): تشابه الأسلوب لا يثبت وحدة الفاعل. التمييز الدقيق بين الخلايا يمنع انحراف التحقيق لمسارات مضللة (القضية 13 و17).'
+      },
+      {
+        id: 'l5',
+        title: 'التقرير المبالغ به حول الخسائر',
+        statement: '«نفّذنا عملية نوعية وأسقطنا 5 قتلى في المكان الفلاني الساعة الثامنة مساءً.»',
+        cueText: 'المطابقة الميدانية: الحادث وقع فعلاً في نفس المكان والتوقيت المذكورين، لكن السجل الطبي أثبت جريحاً واحداً فقط وليس 5 قتلى.',
+        isDeceptive: true,
+        cueOptions: ['تضخيم الأرقام لكسب الهيبة رغم صحة الحدث («يبالغون بس ما يكذبون»)', 'اختلاق الموقع من الأساس', 'انقطاع الاتصالات في المدينة'],
+        correctCue: 0,
+        rule: 'قاعدة معايرة التقارير: «يبالغون بس ما يكذبون» — الحدث والمكان والزمان غالباً حقيقية وتُستخدم لتتبع الشبكة، بينما تُضخّم أرقام الخسائر لرفع أسهم الوالي أمام القيادة (القضية 19).'
+      },
+      {
+        id: 'l6',
+        title: 'البلاغ المتسق المدعوم بمسرح الحادث',
+        statement: '«المركبة كانت تركن هنا الساعة 9 مساءً، ووجدنا عقب سيجارة وبقايا زجاج مكسور تحفظنا عليها في أكياس محرزة قبل قدوم الكاميرات.»',
+        cueText: 'سلسلة الأدلة: التوقيت متطابق مع إفادة جارَين مستقلَّين، والمبارز الجرمية موثّقة بمحضر ضبط أصولي وتصوير مرئي.',
+        isDeceptive: false,
+        cueOptions: ['اتساق الشهادات المستقلة مع الأدلة المادية المحرزة', 'إهمال مسرح الجريمة والاعتماد على الهاتف فقط', 'الضغط على مشتبه به دون دليل'],
+        correctCue: 0,
+        rule: 'سلسلة الأدلة المادية الموثّقة: عندما يتطابق الدليل المادي المحرز مع شهادات مستقلة وتوثيق مرئي، يكون الأساس القضائي صلباً وقابلاً للصمود أمام المحكمة (القضية 04 و30).'
+      }
+    ];
+
+    const LIE_RULES = [
+      { title: '1. التحقق المزدوج', icon: 'check-check', desc: 'لا تعلن أي نتيجة خطيرة من بلاغ هاتفي واحد؛ طابق البصمات الحيوية + الدليل المادي أو التعرف البصري المستقل.' },
+      { title: '2. مطابقة السجل المدني', icon: 'database', desc: 'مواجهة المشتبه به ببيانات رسمية دقيقة (مثل قاعدة البطاقة التموينية) تكشف الهويات الوهمية خلال دقائق.' },
+      { title: '3. كسر الانحياز التأكيدي', icon: 'scale', desc: 'بمجرد اتهام شخص بـ«الاشتباه»، يميل العقل لتفسير توتره كإدانة. ابحث عن قرائن البراءة بقدر بحثك عن الإدانة.' },
+      { title: '4. الاستجواب بالصدمة الإيجابية', icon: 'heart-handshake', desc: 'الإكراه يصنع اعترافات هشّة تُنقض في المحكمة. بناء الألفة وكسر التوقع السلبي يكشف الحقيقة الكاملة.' },
+      { title: '5. التصحيح الطوعي', icon: 'sparkles', desc: 'فصل الدليل عن الفرضية والاعتراف بما لم يُحسم هو أقوى مؤشر إبستمولوجي على صدق الشاهد.' },
+      { title: '6. فحص الأثر الصامت', icon: 'search-code', desc: 'الكاميرات لا تغني عن مسرح الجريمة؛ التفاصيل الصغيرة في الفيديوهات أو الوثائق هي التي تُسقط الرواية المضللة.' }
+    ];
+
+    const PSYCH_QUESTIONS = [
+      {
+        q: 'أمامك مشتبه به يرفض الكلام تماماً وتعتقد أنه يخفي معلومة مهمة. ما خطوتك الأولى؟',
+        opts: [
+          { text: 'تخفيف التوتر، بناء جسر ثقة نفسي، وكسر توقعاته السلبية عن التحقيق', trait: 'rapport' },
+          { text: 'العودة لمسرح الجريمة وجمع أدلة مادية وفنية إضافية قبل مواجهته', trait: 'forensic' },
+          { text: 'مراجعة فرضيتك للتأكد أنك لم تقع في انحياز تأكيدي ضد الشخص الخطأ', trait: 'epistemic' },
+          { text: 'إدارة الجلسة بنبرة باردة وهادئة دون أي انفعال شخصي أو استعجال', trait: 'composure' }
+        ]
+      },
+      {
+        q: 'وصلك بلاغ هاتفي عاجل بمقتل أو اعتقال هدف خطير جداً. كيف تتصرف؟',
+        opts: [
+          { text: 'أرفض الإعلان قبل التحقق المزدوج (البصمات + مصدر مستقل)', trait: 'epistemic' },
+          { text: 'أرسل فريقاً لتوثيق مسرح الحادث وحفظ المبارز الجرمية فوراً', trait: 'forensic' },
+          { text: 'ألتزم الهدوء وأمنع أي رد فعل إعلامي متسرع قد يحرق الخيوط', trait: 'composure' },
+          { text: 'أجلس مع المصدر المبلّغ لأفهم دوافعه ومدى مصداقيته بهدوء', trait: 'rapport' }
+        ]
+      },
+      {
+        q: 'اكتشفت خطأً ثانوياً في معلومة نشرتها سابقاً وتمسّ شخصاً غير متورط. ما قرارك؟',
+        opts: [
+          { text: 'أبادر فوراً بتصحيح المعلومة علناً لحماية النزاهة وتبرئة البريء', trait: 'epistemic' },
+          { text: 'أحافظ على اتزاني المهني وأوثق التصحيح في الملف الرسمي', trait: 'composure' },
+          { text: 'أتواصل باحترام لتوضيح الحقيقة ورفع أي أذى نفسي غير مبرر', trait: 'rapport' },
+          { text: 'أعيد تدقيق سلسلة الوثائق والأسماء لمنع تكرار الخطأ مادياً', trait: 'forensic' }
+        ]
+      },
+      {
+        q: 'خلال التحقيق، شعرت أن المشتبه به يبالغ في وصف قوته ونتائج أفعاله.',
+        opts: [
+          { text: 'أفصل بين الحدث الحقيقي القابل للتتبع والأرقام المضخمة للدعاية', trait: 'epistemic' },
+          { text: 'أستدرجه بحوار هادئ حتى يكشف التناقض المعرفي بين قوله وواقعه', trait: 'rapport' },
+          { text: 'أتحقق من المكان والتوقيت عبر السجلات الفنية والكاميرات والأدلة', trait: 'forensic' },
+          { text: 'لا أُستفز من تباهيه، بل أحتفظ بسيطرة نفسية تامة على إيقاع الجلسة', trait: 'composure' }
+        ]
+      },
+      {
+        q: 'تم ضبط خيط مهم يدل على وجود شريك أكبر خارج الموقع، لكن الضغوط تدفعك لمداهمة فورية.',
+        opts: [
+          { text: 'أفضّل الصبر الميداني ومراقبة الخيط حتى تتكشف الشبكة الكاملة', trait: 'composure' },
+          { text: 'أربط الخيط الجديد بخريطة الأدلة السابقة والسجلات الرقمية', trait: 'forensic' },
+          { text: 'أوازن بين المصلحة العملياتية وحدود المعرفة المتاحة دون مقامرة', trait: 'epistemic' },
+          { text: 'أستثمر التعاون مع مصدر محيطي غير مخترق لبناء ثقة طويلة النفس', trait: 'rapport' }
+        ]
+      },
+      {
+        q: 'أمامك متهم مثقف يبرر أفعاله الخطيرة بأفكار مؤدلجة ومعقدة.',
+        opts: [
+          { text: 'أناظره بهدوء لأعرّي التناقض الأخلاقي بين خطابه ونتائجه على الأبرياء', trait: 'rapport' },
+          { text: 'أتحقق علمياً من كل ادعاء فني أو رقمي يطرحه في كلامه', trait: 'forensic' },
+          { text: 'أحافظ على برود أعصابي ولا أدعه يجرّني إلى جدل عاطفي', trait: 'composure' },
+          { text: 'أفصل بين ذكائه اللغوي وبين مسؤوليته الجنائية الثابتة بالدليل', trait: 'epistemic' }
+        ]
+      },
+      {
+        q: 'وقع حادث رمزي كبير وبدأت الشائعات تملأ الشارع بسرعة خطيرة.',
+        opts: [
+          { text: 'أعتمد على الأدلة الفنية الأولية الموثّقة لدحض الشائعة سريعاً', trait: 'forensic' },
+          { text: 'أتمسك بالهدوء التام وأمنع انجرار فريقي لردود الفعل الشعبوية', trait: 'composure' },
+          { text: 'أوضح للجمهور ما ثبت بالدليل وما لم يُحسم بعد بشفافية كاملة', trait: 'epistemic' },
+          { text: 'أستخدم خطاباً إنسانياً متوازناً يقلّل من مناخ الاحتقان والخوف', trait: 'rapport' }
+        ]
+      },
+      {
+        q: 'لو أتيح لك تطوير قسم تحقيقات كامل، أين تبدأ؟',
+        opts: [
+          { text: 'تدريب المحققين على الاستجواب المعرفي وبناء الألفة وتوثيق الجلسات', trait: 'rapport' },
+          { text: 'تأسيس مختبر أدلة مادية ورقمية وربط قواعد البيانات المدنية', trait: 'forensic' },
+          { text: 'إقرار مدونة نزاهة إبستمولوجية تمنع الاعتقال قبل الدليل (مادة 502)', trait: 'epistemic' },
+          { text: 'بناء ثقافة الثبات الانفعالي والفصل بين العمل القتالي والتحقيقي', trait: 'composure' }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = [
+      {
+        num: '01',
+        name: 'القائد الكاريزمي المتطرف (التدمير الصادم)',
+        example: 'أبو مصعب الزرقاوي (حلقات 2 و3)',
+        color: 'border-rose-500/40 bg-rose-500/5',
+        badge: 'bg-rose-500/20 text-rose-300',
+        motive: 'النرجسية القتالية والرغبة في فرض زعامة مستقلة عبر الصدمة الطائفية القصوى وعقدة التعويض.',
+        tactic: 'تصعيد العنف الاستعراضي (الذبح، التفجير المصوّر، استهداف المدنيين) لاستدراج حرب أهلية.',
+        weakness: 'الاندفاع الميداني، استعداء الحاضنة العشائرية، والصراع القيادي مع المركزية ما سهّل اختراق محيطه.'
+      },
+      {
+        num: '02',
+        name: 'المنظّر واللوجستي الصامت (العقل الشبكي)',
+        example: 'أبو طارق الجزائري ومناف الراوي (حلقات 3 و4)',
+        color: 'border-amber-500/40 bg-amber-500/5',
+        badge: 'bg-amber-500/20 text-amber-300',
+        motive: 'الهندسة التنظيمية والبيروقراطية السرية؛ بناء خطوط العبور والتمويل وتقسيم الولايات كشركة سرية.',
+        tactic: 'الفصل العنقودي الصارم بين الخلايا، الاعتماد على البريد الورقي المشفّر والعمل في الظل بعيداً عن الكاميرات.',
+        weakness: 'عند سقوط «عقدة الأرشيف أو البريد» أو كسر العزلة النفسية باستجواب احترافي طويل، تنهار الشبكة دفعة واحدة.'
+      },
+      {
+        num: '03',
+        name: 'المنفّذ السيكوباتي / الميداني المنضبط',
+        example: 'وسام عبد زيد وأنس ذياب شاكر (حلقات 2 و5)',
+        color: 'border-sky-500/40 bg-sky-500/5',
+        badge: 'bg-sky-500/20 text-sky-300',
+        motive: 'الولاء الأعمى لـ«الأمير» والتخدير الأخلاقي (Moral Disengagement) الذي يحوّل القتل إلى «مهمة فنية» روتينية.',
+        tactic: 'الانضباط الصارم في التنفيذ، التمويه بالزي الرسمي، ثم الاندماج الاجتماعي اللاحق (معرض سيارات) لتفادي الشبهة.',
+        weakness: '«التآكل التدريجي للحذر» (مراجعة الجوازات بعد 5 سنوات) أو انهيار الإحساس بالحصانة فور انكشاف التغطية.'
+      },
+      {
+        num: '04',
+        name: 'المثقف المؤدلج / الطبيب المنشق (المشرعن المعرفي)',
+        example: 'الدكتور محمد (الحلقة 4)',
+        color: 'border-emerald-500/40 bg-emerald-500/5',
+        badge: 'bg-emerald-500/20 text-emerald-300',
+        motive: 'التطرف المعرفي والانغلاق الفكري النخبوي الذي يبرر العنف بنصوص منتقاة وتأويلات صلبة.',
+        tactic: 'تقديم الغطاء الشرعي والطبي والنفسي للتنظيم، مع قدرة عالية على المناظرة والمراوغة الكلامية أثناء التحقيق.',
+        weakness: 'لا ينكسر بالقوة البدنية (التي تؤكد مظلوميته)، بل ينهار عبر «المناظرة الهادئة وتعرية التناقض الأخلاقي».'
+      }
+    ];
+
+    const ARCHIVE_NOTES = [
+      { id: 'n1', ep: 'ح1', time: '01:40–09:30', cat: 'gap', title: 'تهميش الشرطة الجنائية قبل 2003 واكتظاظ الموقوفين', text: 'راتب الضابط كان ~5 دولارات (23 ألف دينار)، ومقابل 63 موقوفاً في فرنسا وُجد أكثر من 8,000 موقوف بعهدة ضابط عراقي واحد.' },
+      { id: 'n2', ep: 'ح1', time: '19:30–30:55', cat: 'gap', title: 'معضلة مادة الاشتباه 502', text: 'منطق «الاعتقال أولاً ثم البحث عن الدليل» يكدّس الأبرياء ويُضعف الإدانة القضائية، بعكس المعيار القائم على التحري السري وسقف 24–48 ساعة.' },
+      { id: 'n3', ep: 'ح1', time: '16:20–34:15', cat: 'gap', title: 'تحرير وزارة الداخلية من التحقيق وتوثيق الكاميرات', text: 'التوثيق المرئي يحمي المتهم من الإكراه ويحمي المحقق من ادعاءات التلفيق، مع إسناد التحقيق لمحققين عدليين تابعين للقضاء.' },
+      { id: 'n4', ep: 'ح1', time: '48:00–54:52', cat: 'forensic', title: 'ولادة مديرية الجرائم الكبرى (MCU)', text: 'تأسست في منتصف أيار 2003 بمركز شرطة العامرية لتتبع سرقات المصارف والخطف، ثم فُتح مكتب الإرهاب بضابطين فقط في حزيران.' },
+      { id: 'n5', ep: 'ح2', time: '03:40–21:55', cat: 'tactic', title: 'بروفايل الزرقاوي وعقدة التعويض', text: 'نموذج «التحوّل الإجرامي–المتطرف» (Crime-Terror Nexus) حيث يُنتج العنف الهامشي الممزوج بعقدة التعويض توحشاً استعراضياً.' },
+      { id: 'n6', ep: 'ح2', time: '17:40–20:55', cat: 'tactic', title: 'الاختطاف العاطفي ومشروع المناصحة', text: 'المواجهة الأمنية وحدها لا تقتل الفكرة؛ الحوار الفكري ومراكز الدراسات النفسية تمثّل خط الدفاع الحقيقي لمنع التجدد.' },
+      { id: 'n7', ep: 'ح2', time: '40:25–48:00', cat: 'forensic', title: 'الرسم الجنائي وفحص DNA المقود', text: 'تقنية ميدانية مبتكرة في التفجيرات الانتحارية لتمييز السائق الفعلي عن الضحية، بالتوازي مع تأسيس الرسم الجنائي.' },
+      { id: 'n8', ep: 'ح3', time: '00:04–02:10', cat: 'threat', title: 'مواجهة علي مملوك ببريد ولاية الأنبار (2008)', text: 'الاستحواذ على البريد التنظيمي المادي بعد عام من العمل الصامت أدى لاعتقال +80 قيادياً، وكشف آلية «الإنكار الدبلوماسي».' },
+      { id: 'n9', ep: 'ح3', time: '02:10–05:35', cat: 'threat', title: 'حكومة الظل وصفقة الـ 580 ألف يورو', text: 'ظهور مسميات «وزارات ودواوين» داخل تنظيم مسلح إنذار مبكر للانتقال من الإرهاب التكتيكي إلى مشروع دولة موازية.' },
+      { id: 'n10', ep: 'ح3', time: '49:00–51:40', cat: 'threat', title: 'الإنذار المبكر لسقوط الموصل (2012)', text: 'دمج الإشارة الميدانية الصغيرة (تصوير طرق) مع السياق السياسي والانقسام المحلي أنتج تقدير موقف صائباً قبل السقوط بعامين.' },
+      { id: 'n11', ep: 'ح3', time: '59:15–01:06:30', cat: 'tactic', title: 'نهاية نعمان الزيدي وبروتوكول التحقق المزدوج', text: 'تناقض الغطاء مع الوثيقة أسقطه عند سيطرة بدائية، ورفض اللواء إعلان مقتله إلا بعد مطابقة البصمات + التعرف البصري من شقيقه.' },
+      { id: 'n12', ep: 'ح4', time: '07:50–16:30', cat: 'tactic', title: 'الصبر الاستخباراتي مقابل المداهمة الفورية', text: 'المداهمة المتسرعة «حار بحار» تحرق الخيوط، بينما أدّت المراقبة الصبورة لمحطات تبديل السيارات إلى الهدف الأكبر.' },
+      { id: 'n13', ep: 'ح4', time: '35:40–48:10', cat: 'tactic', title: 'كسر تضليل أبو طارق الجزائري', text: 'استخدام قاعدة بيانات «البطاقة التموينية» أسقط وهم التفوق الذهني خلال دقائق، كما كشف التحليل العكسي للفيديو تفاصيل مكانية دقيقة.' },
+      { id: 'n14', ep: 'ح4', time: '42:25–51:50', cat: 'tactic', title: 'وليمة العشاء لمناف الراوي وخطأ خلط الموقوفين', text: 'الاستجواب الإنساني (Rapport-Based) هزم التوقعات السلبية وحقق اعترافاً كاملاً، بينما يخلق خلط القيادات بالسجناء العاديين تمرداً وتطرفاً.' },
+      { id: 'n15', ep: 'ح5', time: '01:20–18:35', cat: 'gap', title: 'اختناقات القضاء الـ 8 والقاعدة الذهبية', text: 'تشتيت الشركاء ودمج 3 جرائم بقضية واحدة يضاعف زمن التقاضي. المعيار الأعلى: «بناء القضية بالأدلة المادية لا انتزاع الاعتراف».' },
+      { id: 'n16', ep: 'ح5', time: '18:40–38:45', cat: 'threat', title: 'تفجير سامراء والتهديد الداخلي', text: 'التواطؤ الداخلي البسيط + الزي العسكري المموه + مؤقت غسالة، ودور التوثيق المادي السريع في دحض الشائعات الطائفية.' },
+      { id: 'n17', ep: 'ح5', time: '31:30–54:15', cat: 'tactic', title: 'عملية العميل المزدوج والتحصين القانوني', text: 'مذكرة غطاء سري مزدوجة (وزير الداخلية + رئيس المحكمة الجنائية) + خلية ارتباط من 3 ضباط + تتبع تقني وجوي متعدد الطبقات.' },
+      { id: 'n18', ep: 'ح5', time: '58:20–01:05:45', cat: 'threat', title: 'إنذار «خزائن الأرض» والتمكين الثاني', text: 'احتياطيات مدفونة بشفرة GPS مجزأة بين امرأتين بالخارج، مع تحوّل تكتيكي نحو التسلل عبر المنافذ القانونية والأحزمة الرفيعة.' }
+    ];
+
+    const PROTOCOLS = [
+      {
+        num: '01',
+        arTitle: 'الفصل المؤسساتي للتحقيق وبناء «ملف الأدلة المادية أولاً»',
+        arDesc: 'إنهاء ثقافة الاعتقال للاشتباه (المادة 502) وإسناد التحقيق لمحققين عدليين مرتبطين بالقضاء، مع سقف 24–48 ساعة للعرض على القاضي وتوثيق الاستجواب مرئياً وصوتياً بالكامل.',
+        enTitle: 'Institutional Separation of Investigation & Evidence-First Case Building',
+        enDesc: 'Eliminate arrest-first practices (Article 502 legacy), enforce a 24–48h judicial review cap, mandate audio-video interrogation recording, and unify co-defendant custody.'
+      },
+      {
+        num: '02',
+        arTitle: '«التحصين القانوني للمصادر البشرية» وإدارة العملاء المزدوجين',
+        arDesc: 'مأسسة نموذج «المذكرة المزدوجة» المحفوظة لدى رئيس محكمة الجنايات لحماية المصدر السري، وحصر هويته في خلية من 3 ضباط، ودمجه بالتعقب التقني والجوي.',
+        enTitle: 'Pre-Operational Legal Inoculation for Undercover & Double-Agent Sources',
+        enDesc: 'Issue a sealed judicial cover order archived by the Chief Judge, restrict identity to a 3-officer cell, and fuse HUMINT with technical tagging and aerial ISR.'
+      },
+      {
+        num: '03',
+        arTitle: 'تتبع «التمويل القائم على التجارة» وتفكيك «خزائن الأرض»',
+        arDesc: 'إلزام الجمارك ومعارض السيارات وتجار الذهب والآثار بالإبلاغ عن الصفقات المشبوهة، وتتبع الوسطاء الماليين بالخارج، وربط مذكرات القبض الكامنة بالجوازات والعقارات.',
+        enTitle: 'Disrupting Trade-Based Terror Financing & Split-Key Desert Vaults',
+        enDesc: 'Integrate customs, vehicle dealerships, bullion and antiquities monitors into FIU reporting, target external split-key nodes, and cross-link dormant warrants.'
+      },
+      {
+        num: '04',
+        arTitle: '«الاستجواب المعرفي غير القسري» ومواجهة انتحار الأسرى',
+        arDesc: 'تصنيف الموقوفين إلى الأنماط النفسية الأربعة لتخصيص استراتيجية حوار مناسبة، وتدريب فرق الاعتقال على التحييد المفاجئ غير القاتل لمنع تفجير الأحزمة الرفيعة.',
+        enTitle: 'Non-Coercive Cognitive Interrogation & Anti-Suicide Capture Tactics',
+        enDesc: 'Pre-profile detainees into the 4 archetypes for tailored rapport strategies, deploy non-lethal surprise interception, and embed forensic psychologists.'
+      },
+      {
+        num: '05',
+        arTitle: 'مكافحة «التهديد الداخلي» وتدقيق المنافذ القانونية',
+        arDesc: 'التدوير الدوري المفاجئ لحراس المنشآت الحساسة، ضبط تصنيع الأزياء العسكرية برموز تتبع، والتحول إلى التدقيق البيومتري الموحد في المنافذ القانونية.',
+        enTitle: 'Insider-Threat Mitigation & Legal Port-of-Entry Screening',
+        enDesc: 'Enforce randomized rotation and two-person access control at sensitive sites, serialize uniforms, and deploy unified biometric screening at legal ports of entry.'
+      },
+      {
+        num: '06',
+        arTitle: '«التحصين ضد الشائعات» وتوثيق الأرشيف الجنائي الوطني',
+        arDesc: 'تأسيس «غرفة بيان جنائي سريع» لنشر الحقائق الفنية خلال ساعات من أي حادث رمزي، وأرشفة القضايا الكبرى كدراسات حالة، واعتماد مدونة نزاهة توثيقية للتصحيح العلني.',
+        enTitle: 'Anti-Rumor Crisis Forensics & National Criminal Archiving',
+        enDesc: 'Activate a Rapid Forensic Communications Desk after symbolic attacks, archive landmark dossiers for academies, and enforce an Epistemic Integrity Code.'
+      }
+    ];
+
+    const GLOBAL_SOURCES = [
+      {
+        badge: 'معيار أممي وحقوقي',
+        year: '2021',
+        title: 'مبادئ مينديز للمقابلة الفعّالة (Méndez Principles)',
+        org: 'APT & Norwegian Centre for Human Rights',
+        desc: 'الإطار الدولي لاستبدال الاستجواب القسري بمقابلات قائمة على العلم والقانون والأخلاق وبناء الألفة، مع ضمانات التسجيل الكامل والشفافية. متوفر رسمياً بـ 24 لغة.',
+        links: [
+          { label: 'الموقع الرسمي لمبادئ مينديز', url: 'https://mendezprinciples.com/' },
+          { label: 'دليل جمعية منع التعذيب (APT)', url: 'https://www.apt.ch/our-prioritiesdignity-and-fairness-criminal-justice-system/principles-effective-interviewing' }
+        ]
+      },
+      {
+        badge: 'إطار شرطي عملي',
+        year: '1993',
+        title: 'نموذج PEACE للمقابلة التحقيقية',
+        org: 'College of Policing (المملكة المتحدة)',
+        desc: 'منهجية غير اتهامية من 5 مراحل: التخطيط والتحضير (P)، الانخراط وبناء الألفة (E)، أخذ الرواية كاملة (A)، الإغلاق (C)، والتقييم (E).',
+        links: [
+          { label: 'الدليل الرسمي لكلية الشرطة البريطانية', url: 'https://www.college.police.uk/app/investigation/investigative-interviewing/investigative-interviewing' }
+        ]
+      },
+      {
+        badge: 'كشف الكذب بالأدلة',
+        year: '2006 / 2015',
+        title: 'تقنية الاستخدام الاستراتيجي للأدلة (SUE)',
+        org: 'Hartwig, Granhag, Strömwall & Kronkvist — PubMed',
+        desc: 'استخلاص رواية المشتبه به أولاً ثم كشف التناقض مع الدليل تدريجياً. أظهرت الدراسة دقة 85.4% للمحققين المدرَّبين مقابل 56.1% لغير المدرَّبين.',
+        links: [
+          { label: 'ملخص الدراسة على PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/16977348/' }
+        ]
+      },
+      {
+        badge: 'تحليل شمولي',
+        year: '2006',
+        title: 'دقة أحكام كشف الكذب (Bond & DePaulo)',
+        org: 'Personality and Social Psychology Review — PubMed',
+        desc: 'تحليل شمولي لـ 206 دراسات و24,483 محكماً أثبت أن دقة تمييز الكذب بالاعتماد على السلوك وحده لا تتجاوز 54% (47% للأكاذيب و61% للحقيقة).',
+        links: [
+          { label: 'صفحة الدراسة على PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/16859438/' }
+        ]
+      },
+      {
+        badge: 'استرجاع الذاكرة',
+        year: '1989 / 1992',
+        title: 'المقابلة المعرفية (Cognitive Interview)',
+        org: 'Fisher & Geiselman',
+        desc: '4 تقنيات لتعزيز استدعاء الشهود: إعادة بناء السياق، ذكر كل التفاصيل، الاسترجاع العكسي، وتغيير الزاوية. حققت في ميامي +46% معلومات بدقة تتجاوز 90%.',
+        links: [
+          { label: 'ملخص علمي ومراجع المقابلة المعرفية', url: 'https://www.simplypsychology.org/cognitive-interview.html' }
+        ]
+      },
+      {
+        badge: 'أدلة مادية وDNA',
+        year: 'معيار جنائي',
+        title: 'مبدأ لوكارد للتبادل (Locard’s Exchange Principle)',
+        org: 'المعهد الوطني للعدالة الأمريكي (NIJ)',
+        desc: '«كل تلامس يترك أثراً» — في كل مرة يدخل شخص بيئة ما، يضيف إليها شيئاً ويأخذ منها شيئاً، وهو الأساس العلمي لفحص مسرح الجريمة والـ DNA.',
+        links: [
+          { label: 'دورة الأدلة المادية — المعهد الوطني للعدالة (NIJ)', url: 'https://nij.ojp.gov/nij-hosted-online-training-courses/types-of-evidence/collecting-dna-evidence-at-property-crime-scenes/evidence-found-crime-scenes' }
+        ]
+      }
+    ];
+
+    // ===================== NAVIGATION =====================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${tabId}`);
+      if (panel) panel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition ${
+          active
+            ? 'bg-dossier-gold text-slate-950 shadow-md'
+            : 'text-slate-300 hover:bg-dossier-card hover:text-white'
+        }`;
+      });
+      lucide.createIcons();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function updateHeaderStats() {
+      document.getElementById('globalScore').textContent = state.score;
+      const solvedCount = Object.values(state.solvedCases).filter(Boolean).length;
+      document.getElementById('globalSolved').textContent = `${solvedCount}/${CASES.length}`;
+    }
+
+    // ===================== CHARTS (OVERVIEW) =====================
+    function initCharts() {
+      Chart.defaults.color = '#94a3b8';
+      Chart.defaults.font.family = 'Cairo, Inter, sans-serif';
+
+      const donutCtx = document.getElementById('donutChart');
+      new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['تهديد استراتيجي حرج (11)', 'تكتيك استخباراتي/نفسي (10)', 'دلالة جنائية موثقة (8)', 'ثغرة مؤسساتية (6)'],
+          datasets: [{
+            data: [11, 10, 8, 6],
+            backgroundColor: ['#e11d48', '#2563eb', '#059669', '#d97706'],
+            borderColor: '#111a2e',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14, color: '#cbd5e1' } }
+          }
+        }
+      });
+
+      const stackedCtx = document.getElementById('stackedChart');
+      new Chart(stackedCtx, {
+        type: 'bar',
+        data: {
+          labels: ['ح1 (7)', 'ح2 (7)', 'ح3 (8)', 'ح4 (7)', 'ح5 (6)'],
+          datasets: [
+            { label: 'تهديد حرج', data: [0, 2, 5, 2, 2], backgroundColor: '#e11d48' },
+            { label: 'تكتيك استخباراتي', data: [0, 3, 2, 4, 1], backgroundColor: '#2563eb' },
+            { label: 'دلالة جنائية', data: [3, 2, 1, 1, 1], backgroundColor: '#059669' },
+            { label: 'ثغرة مؤسساتية', data: [4, 0, 0, 0, 2], backgroundColor: '#d97706' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#cbd5e1' } },
+            y: { stacked: true, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { stepSize: 2, color: '#94a3b8' } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12, color: '#cbd5e1' } }
+          }
+        }
+      });
+    }
+
+    // ===================== TAB 2: INVESTIGATION CASES =====================
+    function renderCaseSelector() {
+      const box = document.getElementById('caseSelector');
+      box.innerHTML = CASES.map(c => {
+        const active = state.selectedCaseId === c.id;
+        const solved = !!state.solvedCases[c.id];
+        return `
+          <button onclick="selectCase('${c.id}')" class="text-right rounded-xl p-3.5 border transition card-hover ${
+            active
+              ? 'bg-dossier-card border-dossier-gold ring-1 ring-dossier-gold/40'
+              : 'bg-dossier-surface border-dossier-border hover:border-slate-500'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-dossier-gold">${c.badge}</span>
+              ${solved ? '<span class="text-xs text-dossier-emerald font-bold">✓ محلولة</span>' : `<span class="text-[11px] text-slate-500">${c.difficulty}</span>`}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-white leading-snug">${c.title}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCase(id) {
+      state.selectedCaseId = id;
+      renderCaseSelector();
+      renderActiveCase();
+    }
+
+    function unlockClue(caseId, idx) {
+      if (!state.unlockedClues[caseId].includes(idx)) {
+        state.unlockedClues[caseId].push(idx);
+        renderActiveCase();
+      }
+    }
+
+    function submitCaseAnswer(caseId, optId) {
+      const c = CASES.find(x => x.id === caseId);
+      const fb = document.getElementById('caseFeedback');
+      if (optId === c.correct) {
+        if (!state.solvedCases[caseId]) {
+          state.solvedCases[caseId] = true;
+          state.score += 20;
+          persist();
+          updateHeaderStats();
+          renderCaseSelector();
+        }
+        fb.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-100 animate-fade';
+        fb.innerHTML = `<div class="font-extrabold text-emerald-300 mb-1">✓ تشخيص صحيح (+20 نقطة)</div><p class="text-xs sm:text-sm leading-relaxed">${c.explanation}</p>`;
+        showToast('أحسنت! تم حل القضية بدليل قاطع.', 'success');
+      } else {
+        fb.className = 'rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-100 animate-fade';
+        fb.innerHTML = `<div class="font-extrabold text-rose-300 mb-1">✕ استنتاج غير دقيق — راجع الأدلة</div><p class="text-xs sm:text-sm leading-relaxed">تجنّب التسرع أو الاكتفاء بالانطباع الظاهري. افتح جميع الأدلة في ملف القضية ثم أعد المحاولة.</p>`;
+        showToast('استنتاج غير دقيق، أعد فحص الأدلة.', 'danger');
+      }
+    }
+
+    function renderActiveCase() {
+      const c = CASES.find(x => x.id === state.selectedCaseId);
+      const unlocked = state.unlockedClues[c.id] || [0];
+      const container = document.getElementById('activeCaseContainer');
+
+      container.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-dossier-border pb-4">
+            <div>
+              <div class="text-xs text-dossier-gold font-bold mb-1">${c.sourceRef}</div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">${c.title}</h3>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-dossier-border">${c.badge} • ${c.difficulty}</span>
+          </div>
+
+          <div class="rounded-xl bg-dossier-bg/70 border border-dossier-border p-4">
+            <div class="text-xs font-bold text-slate-400 mb-1">ملخص الواقعة</div>
+            <p class="text-sm text-slate-200 leading-relaxed">${c.summary}</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Evidence -->
+            <div class="space-y-2.5">
+              <div class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="folder-search" class="w-4 h-4 text-dossier-cyan"></i>
+                الأدلة الميدانية والمخبرية (${unlocked.length}/${c.clues.length})
+              </div>
+              ${c.clues.map((cl, idx) => {
+                const isOpen = unlocked.includes(idx);
+                if (isOpen) {
+                  return `
+                    <div class="rounded-xl bg-dossier-card border border-dossier-cyan/30 p-3.5">
+                      <div class="text-xs font-bold text-dossier-cyan mb-1">دليل ${idx + 1}: ${cl.label}</div>
+                      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${cl.detail}</p>
+                    </div>
+                  `;
+                }
+                return `
+                  <button onclick="unlockClue('${c.id}', ${idx})" class="w-full text-right rounded-xl bg-dossier-bg/60 hover:bg-dossier-card border border-dashed border-dossier-border hover:border-dossier-gold p-3.5 text-xs sm:text-sm font-bold text-slate-300 flex items-center justify-between transition">
+                    <span>🔒 فحص دليل ${idx + 1}: ${cl.label}</span>
+                    <span class="text-dossier-gold text-xs">اضغط للكشف</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Suspects -->
+            <div class="space-y-2.5">
+              <div class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="message-square-quote" class="w-4 h-4 text-dossier-gold"></i>
+                الإفادات الأولية في غرفة التحقيق
+              </div>
+              ${c.suspects.map(s => `
+                <div class="rounded-xl bg-dossier-card border border-dossier-border p-3.5">
+                  <div class="text-xs font-bold text-amber-300 mb-1">${s.name}</div>
+                  <p class="text-xs sm:text-sm text-slate-200 italic">${s.stmt}</p>
+                </div>
+              `).join('')}
+
+              <div class="rounded-xl bg-slate-900/70 border border-dossier-border p-4 mt-2 space-y-2.5">
+                <div class="text-sm font-bold text-white">${c.question}</div>
+                <div class="space-y-2">
+                  ${c.options.map(o => `
+                    <button onclick="submitCaseAnswer('${c.id}', '${o.id}')" class="w-full text-right px-3.5 py-2.5 rounded-xl bg-dossier-bg hover:bg-slate-800 border border-dossier-border hover:border-dossier-gold text-xs sm:text-sm text-slate-200 transition">
+                      ${o.text}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="caseFeedback" class="${state.solvedCases[c.id] ? 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-100' : 'hidden'}">
+            ${state.solvedCases[c.id] ? `<div class="font-extrabold text-emerald-300 mb-1">✓ سبق حل هذه القضية</div><p class="text-xs sm:text-sm leading-relaxed">${c.explanation}</p>` : ''}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ===================== TAB 3: LIE DETECTION =====================
+    function updateLiarAccuracy() {
+      const correct = Object.values(state.liarAnswers).filter(a => a.correct).length;
+      document.getElementById('liarAccuracy').textContent = `${correct}/${LIAR_SCENARIOS.length}`;
+    }
+
+    function renderLiarChallenge() {
+      const box = document.getElementById('liarChallengeBox');
+      const sc = LIAR_SCENARIOS[state.liarIndex];
+      const existing = state.liarAnswers[sc.id];
+
+      box.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dossier-border pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-dossier-gold/20 text-dossier-gold text-xs font-extrabold">تحدي ${state.liarIndex + 1} من ${LIAR_SCENARIOS.length}</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">${sc.title}</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${LIAR_SCENARIOS.map((item, i) => `
+                <button onclick="goLiar(${i})" class="w-7 h-7 rounded-lg text-xs font-bold border transition ${
+                  i === state.liarIndex
+                    ? 'bg-dossier-gold text-slate-950 border-dossier-gold'
+                    : state.liarAnswers[item.id]
+                      ? (state.liarAnswers[item.id].correct ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40')
+                      : 'bg-dossier-bg text-slate-400 border-dossier-border hover:border-slate-500'
+                }">${i + 1}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-xl bg-dossier-bg/80 border border-dossier-border p-4 space-y-2">
+              <div class="text-xs font-bold text-amber-300">إفادة المتحدث</div>
+              <p class="text-sm sm:text-base text-white font-semibold leading-relaxed">${sc.statement}</p>
+            </div>
+            <div class="rounded-xl bg-dossier-card border border-dossier-cyan/30 p-4 space-y-2">
+              <div class="text-xs font-bold text-dossier-cyan">معطى التحقق الميداني / السجلات</div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${sc.cueText}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-sm font-bold text-white">تقييمك التحقيقي: هل الإفادة كاذبة / مضللة أم متسقة وصادقة؟</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="answerLiar('${sc.id}', true)" class="py-3 px-4 rounded-xl border text-sm font-extrabold flex items-center justify-center gap-2 transition ${
+                existing && existing.verdict === true ? 'bg-rose-600/30 border-rose-400 text-rose-100' : 'bg-dossier-bg hover:bg-rose-500/15 border-dossier-border hover:border-rose-400 text-rose-300'
+              }">
+                <i data-lucide="shield-alert" class="w-4 h-4"></i> كاذب / مضلّل (تناقض يحتاج تحقق)
+              </button>
+              <button onclick="answerLiar('${sc.id}', false)" class="py-3 px-4 rounded-xl border text-sm font-extrabold flex items-center justify-center gap-2 transition ${
+                existing && existing.verdict === false ? 'bg-emerald-600/30 border-emerald-400 text-emerald-100' : 'bg-dossier-bg hover:bg-emerald-500/15 border-dossier-border hover:border-emerald-400 text-emerald-300'
+              }">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> متسق / مؤشر صدق
+              </button>
+            </div>
+          </div>
+
+          ${existing ? `
+            <div class="rounded-xl p-4 border animate-fade ${existing.correct ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-rose-500/40 bg-rose-500/10'}">
+              <div class="text-sm font-extrabold ${existing.correct ? 'text-emerald-300' : 'text-rose-300'} mb-1">
+                ${existing.correct ? '✓ حكم دقيق!' : '✕ حكم غير مطابق للدليل!'} — السبب المرجعي: ${sc.cueOptions[sc.correctCue]}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${sc.rule}</p>
+              <div class="mt-3 flex justify-end">
+                <button onclick="goLiar(${(state.liarIndex + 1) % LIAR_SCENARIOS.length})" class="px-3.5 py-1.5 rounded-lg bg-dossier-gold text-slate-950 text-xs font-extrabold hover:bg-amber-400 transition">
+                  السيناريو التالي ←
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function goLiar(idx) {
+      state.liarIndex = idx;
+      renderLiarChallenge();
+    }
+
+    function answerLiar(id, verdict) {
+      const sc = LIAR_SCENARIOS.find(x => x.id === id);
+      const isCorrect = verdict === sc.isDeceptive;
+      if (!state.liarAnswers[id]) {
+        if (isCorrect) {
+          state.score += 10;
+          persist();
+          updateHeaderStats();
+        }
+      }
+      state.liarAnswers[id] = { verdict, correct: isCorrect };
+      updateLiarAccuracy();
+      renderLiarChallenge();
+    }
+
+    document.getElementById('resetLiarBtn').addEventListener('click', () => {
+      state.liarAnswers = {};
+      state.liarIndex = 0;
+      updateLiarAccuracy();
+      renderLiarChallenge();
+      showToast('تم إعادة تحدي كشف الكذب.', 'gold');
+    });
+
+    function renderLieRules() {
+      document.getElementById('lieRulesGrid').innerHTML = LIE_RULES.map(r => `
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 space-y-1.5">
+          <div class="flex items-center gap-2 text-dossier-gold font-bold text-sm">
+            <i data-lucide="${r.icon}" class="w-4 h-4"></i>
+            ${r.title}
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${r.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ===================== TAB 4: PSYCHOLOGICAL TEST & ARCHETYPES =====================
+    function setPsychSubTab(mode) {
+      const qBtn = document.getElementById('subPsychQuiz');
+      const aBtn = document.getElementById('subPsychArchetypes');
+      const qPanel = document.getElementById('psychQuizPanel');
+      const aPanel = document.getElementById('psychArchetypesPanel');
+
+      if (mode === 'quiz') {
+        qBtn.className = 'px-3.5 py-2 rounded-lg transition bg-dossier-gold text-slate-950';
+        aBtn.className = 'px-3.5 py-2 rounded-lg transition text-slate-300 hover:text-white';
+        qPanel.classList.remove('hidden');
+        aPanel.classList.add('hidden');
+      } else {
+        aBtn.className = 'px-3.5 py-2 rounded-lg transition bg-dossier-gold text-slate-950';
+        qBtn.className = 'px-3.5 py-2 rounded-lg transition text-slate-300 hover:text-white';
+        aPanel.classList.remove('hidden');
+        qPanel.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('subPsychQuiz').addEventListener('click', () => setPsychSubTab('quiz'));
+    document.getElementById('subPsychArchetypes').addEventListener('click', () => setPsychSubTab('archetypes'));
+
+    let psychRadarInstance = null;
+
+    function renderPsychQuiz() {
+      const panel = document.getElementById('psychQuizPanel');
+      if (state.psychDone) {
+        const s = state.psychScores;
+        const labels = {
+          rapport: { name: 'الذكاء الاستجوابي الإنساني', desc: 'قوتك في كسر التوقعات السلبية، بناء الألفة (Rapport)، واستخلاص الحقيقة بالحوار الهادئ.' },
+          epistemic: { name: 'النزاهة الإبستمولوجية والتحقق', desc: 'تتميّز بالانضباط المنهجي، فصل الدليل عن الفرضية، ورفض الإدانة بلا تحقق مزدوج.' },
+          forensic: { name: 'عقلية الأدلة المادية والفنية', desc: 'تركز على مسرح الجريمة، السجلات الرقمية، وبصمة المواد لبناء قضية لا تُنقض.' },
+          composure: { name: 'الثبات الانفعالي والصبر الاستراتيجي', desc: 'قوتك في إدارة الصدمة، الصبر الميداني الطويل، ومنع ردود الفعل الانفعالية.' }
+        };
+        const topKey = Object.keys(s).reduce((a, b) => s[a] >= s[b] ? a : b);
+        const top = labels[topKey];
+
+        panel.innerHTML = `
+          <div class="space-y-6 animate-fade">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dossier-border pb-4">
+              <div>
+                <div class="text-xs text-dossier-gold font-bold mb-1">نتيجة البروفايل النفسي للمحقق</div>
+                <h3 class="text-xl font-extrabold text-white">${top.name}</h3>
+              </div>
+              <button onclick="resetPsychQuiz()" class="px-3.5 py-2 rounded-xl bg-dossier-card border border-dossier-border hover:border-dossier-gold text-xs font-bold text-white transition">
+                إعادة الاختبار
+              </button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">${top.desc}</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+              <div class="relative h-72">
+                <canvas id="psychRadar"></canvas>
+              </div>
+              <div class="space-y-3">
+                ${Object.keys(labels).map(k => {
+                  const pct = Math.round((s[k] / PSYCH_QUESTIONS.length) * 100);
+                  return `
+                    <div class="rounded-xl bg-dossier-bg/70 border border-dossier-border p-3">
+                      <div class="flex justify-between text-xs font-bold mb-1.5">
+                        <span class="text-white">${labels[k].name}</span>
+                        <span class="text-dossier-gold font-en">${s[k]}/${PSYCH_QUESTIONS.length} (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-l from-dossier-gold to-sky-400" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        if (psychRadarInstance) psychRadarInstance.destroy();
+        psychRadarInstance = new Chart(document.getElementById('psychRadar'), {
+          type: 'radar',
+          data: {
+            labels: ['الذكاء الاستجوابي', 'النزاهة الإبستمولوجية', 'الأدلة المادية', 'الثبات الانفعالي'],
+            datasets: [{
+              label: 'بروفايلك التحقيقي',
+              data: [s.rapport, s.epistemic, s.forensic, s.composure],
+              backgroundColor: 'rgba(212,175,55,0.22)',
+              borderColor: '#d4af37',
+              pointBackgroundColor: '#38bdf8',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                beginAtZero: true,
+                suggestedMax: 5,
+                grid: { color: 'rgba(148,163,184,0.2)' },
+                angleLines: { color: 'rgba(148,163,184,0.2)' },
+                pointLabels: { color: '#e2e8f0', font: { size: 12 } },
+                ticks: { display: false }
+              }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+        return;
+      }
+
+      const q = PSYCH_QUESTIONS[state.psychStep];
+      const pct = Math.round(((state.psychStep) / PSYCH_QUESTIONS.length) * 100);
+      panel.innerHTML = `
+        <div class="space-y-5 animate-fade">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>السؤال ${state.psychStep + 1} من ${PSYCH_QUESTIONS.length}</span>
+            <span class="font-en">${pct}%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div class="h-full bg-dossier-gold transition-all" style="width:${pct}%"></div>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white leading-relaxed">${q.q}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${q.opts.map(o => `
+              <button onclick="pickPsychOption('${o.trait}')" class="text-right p-4 rounded-xl bg-dossier-bg hover:bg-dossier-card border border-dossier-border hover:border-dossier-gold text-xs sm:text-sm text-slate-200 leading-relaxed transition">
+                ${o.text}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickPsychOption(trait) {
+      state.psychScores[trait]++;
+      state.psychStep++;
+      if (state.psychStep >= PSYCH_QUESTIONS.length) {
+        state.psychDone = true;
+        state.score += 15;
+        persist();
+        updateHeaderStats();
+        showToast('اكتمل الاختبار النفسي! (+15 نقطة)', 'success');
+      }
+      renderPsychQuiz();
+    }
+
+    function resetPsychQuiz() {
+      state.psychStep = 0;
+      state.psychScores = { rapport: 0, epistemic: 0, forensic: 0, composure: 0 };
+      state.psychDone = false;
+      renderPsychQuiz();
+    }
+
+    function renderArchetypes() {
+      document.getElementById('psychArchetypesPanel').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${ARCHETYPES.map(a => `
+            <div class="rounded-2xl border p-5 space-y-3 ${a.color}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${a.badge}">النمط ${a.num}</span>
+                <span class="text-[11px] text-slate-400">${a.example}</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white">${a.name}</h3>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <p><strong class="text-amber-300">الدافع النفسي:</strong> <span class="text-slate-200">${a.motive}</span></p>
+                <p><strong class="text-sky-300">التكتيك العملياتي:</strong> <span class="text-slate-200">${a.tactic}</span></p>
+                <p><strong class="text-emerald-300">نقطة الضعف التحقيقية:</strong> <span class="text-slate-200">${a.weakness}</span></p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ===================== TAB 5: NOTES, PROTOCOLS & NOTEBOOK =====================
+    let sueChartInstance = null;
+    function renderGlobalSources() {
+      const grid = document.getElementById('globalSourcesGrid');
+      if (grid) {
+        grid.innerHTML = GLOBAL_SOURCES.map(src => `
+          <div class="rounded-2xl bg-dossier-card border border-dossier-border p-5 flex flex-col justify-between gap-3 card-hover">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="px-2.5 py-0.5 rounded-full font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">${src.badge}</span>
+                <span class="text-slate-400 font-en">${src.year}</span>
+              </div>
+              <h4 class="font-bold text-white text-sm leading-snug">${src.title}</h4>
+              <div class="text-[11px] text-dossier-gold font-en">${src.org}</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${src.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-dossier-border/60">
+              ${src.links.map(l => `
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-lg bg-dossier-bg hover:bg-slate-800 border border-dossier-border hover:border-dossier-gold text-amber-200 transition">
+                  <i data-lucide="external-link" class="w-3 h-3"></i> ${l.label}
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+      const ctx = document.getElementById('sueChart');
+      if (ctx) {
+        if (sueChartInstance) sueChartInstance.destroy();
+        sueChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['التخمين السلوكي العام (2006)', 'محقق غير مدرَّب (2006)', 'محقق مدرَّب على SUE (2006)'],
+            datasets: [{
+              label: 'دقة كشف الكذب (%)',
+              data: [54, 56.1, 85.4],
+              backgroundColor: ['#f43f5e', '#f59e0b', '#10b981'],
+              borderRadius: 8,
+              maxBarThickness: 56
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11 } } },
+              y: { beginAtZero: true, max: 100, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#94a3b8', callback: v => v + '%' } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function setNotesSubTab(mode) {
+      const map = {
+        archive: ['subNotesArchive', 'notesArchivePanel'],
+        protocols: ['subNotesProtocols', 'notesProtocolsPanel'],
+        sources: ['subNotesSources', 'notesSourcesPanel'],
+        mybook: ['subNotesMyBook', 'notesMyBookPanel']
+      };
+      Object.entries(map).forEach(([k, [btnId, panelId]]) => {
+        const b = document.getElementById(btnId);
+        const p = document.getElementById(panelId);
+        if (k === mode) {
+          b.className = 'px-3 py-1.5 rounded-lg transition bg-dossier-gold text-slate-950';
+          p.classList.remove('hidden');
+        } else {
+          b.className = 'px-3 py-1.5 rounded-lg transition text-slate-300 hover:text-white';
+          p.classList.add('hidden');
+        }
+      });
+    }
+
+    document.getElementById('subNotesArchive').addEventListener('click', () => setNotesSubTab('archive'));
+    document.getElementById('subNotesProtocols').addEventListener('click', () => setNotesSubTab('protocols'));
+    document.getElementById('subNotesSources').addEventListener('click', () => { setNotesSubTab('sources'); renderGlobalSources(); });
+    document.getElementById('subNotesMyBook').addEventListener('click', () => setNotesSubTab('mybook'));
+
+    function renderArchive() {
+      const q = (document.getElementById('archiveSearch').value || '').trim().toLowerCase();
+      const cat = document.getElementById('archiveCategory').value;
+      const catMeta = {
+        threat: { label: 'تهديد استراتيجي حرج', cls: 'bg-rose-500/20 text-rose-300' },
+        tactic: { label: 'تكتيك استخباراتي/نفسي', cls: 'bg-blue-500/20 text-blue-300' },
+        forensic: { label: 'دلالة جنائية موثقة', cls: 'bg-emerald-500/20 text-emerald-300' },
+        gap: { label: 'ثغرة مؤسساتية', cls: 'bg-amber-500/20 text-amber-300' }
+      };
+
+      const filtered = ARCHIVE_NOTES.filter(n => {
+        const matchCat = cat === 'all' || n.cat === cat;
+        const matchQ = !q || n.title.toLowerCase().includes(q) || n.text.toLowerCase().includes(q) || n.ep.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('archiveGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 text-center py-8 text-sm text-slate-400">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(n => `
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded font-bold ${catMeta[n.cat].cls}">${catMeta[n.cat].label}</span>
+            <span class="text-slate-400 font-en">${n.ep} | ${n.time}</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">${n.title}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${n.text}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('archiveSearch').addEventListener('input', renderArchive);
+    document.getElementById('archiveCategory').addEventListener('change', renderArchive);
+
+    function renderProtocols() {
+      const grid = document.getElementById('protocolsGrid');
+      grid.innerHTML = PROTOCOLS.map(p => `
+        <div class="rounded-2xl bg-dossier-card border border-dossier-border p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-dossier-gold/20 text-dossier-gold">بروتوكول ${p.num}</span>
+            <span class="text-[11px] font-en text-slate-500">PROTOCOL ${p.num}</span>
+          </div>
+          ${state.protocolMode !== 'en' ? `
+            <div>
+              <h4 class="font-bold text-white text-sm mb-1">${p.arTitle}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${p.arDesc}</p>
+            </div>
+          ` : ''}
+          ${state.protocolMode !== 'ar' ? `
+            <div dir="ltr" class="font-en border-t border-dossier-border/70 pt-2.5 text-left">
+              <h4 class="font-bold text-sky-300 text-xs mb-1">${p.enTitle}</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">${p.enDesc}</p>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('toggleLangBtn').addEventListener('click', (e) => {
+      if (state.protocolMode === 'bilingual') {
+        state.protocolMode = 'ar';
+        e.target.textContent = 'الوضع الحالي: عربي فقط (اضغط للتبديل)';
+      } else if (state.protocolMode === 'ar') {
+        state.protocolMode = 'en';
+        e.target.textContent = 'الوضع الحالي: إنجليزي فقط (اضغط للتبديل)';
+      } else {
+        state.protocolMode = 'bilingual';
+        e.target.textContent = 'عرض بالعربية والإنجليزية معاً';
+      }
+      renderProtocols();
+    });
+
+    function renderPersonalNotes() {
+      const box = document.getElementById('personalNotesList');
+      if (!state.personalNotes.length) {
+        box.innerHTML = `<div class="md:col-span-2 rounded-xl border border-dashed border-dossier-border p-8 text-center text-xs sm:text-sm text-slate-400">دفترك فارغ حالياً. أضف أول ملاحظة تحقيقية من النموذج أعلاه وستُحفظ تلقائياً في متصفحك.</div>`;
+        return;
+      }
+      box.innerHTML = state.personalNotes.map(n => `
+        <div class="rounded-xl bg-dossier-card border border-dossier-border p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-dossier-gold">${n.tag}</span>
+            <button onclick="deleteNote('${n.id}')" class="text-xs text-rose-400 hover:text-rose-300 transition">حذف</button>
+          </div>
+          <h4 class="font-bold text-white text-sm">${escapeHtml(n.title)}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-wrap">${escapeHtml(n.body)}</p>
+          <div class="text-[10px] text-slate-500 font-en">${n.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    document.getElementById('saveNoteBtn').addEventListener('click', () => {
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      const tag = document.getElementById('noteTag').value;
+      if (!title || !body) {
+        showToast('اكتب عنوان الملاحظة ومحتواها قبل الحفظ.', 'danger');
+        return;
+      }
+      state.personalNotes.unshift({
+        id: 'n_' + Date.now(),
+        title,
+        body,
+        tag,
+        date: new Date().toISOString().slice(0, 16).replace('T', ' ')
+      });
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteBody').value = '';
+      persist();
+      renderPersonalNotes();
+      showToast('تم حفظ الملاحظة في دفتري الشخصي.', 'success');
+    });
+
+    function deleteNote(id) {
+      state.personalNotes = state.personalNotes.filter(n => n.id !== id);
+      persist();
+      renderPersonalNotes();
+      showToast('تم حذف الملاحظة.', 'gold');
+    }
+
+    document.getElementById('exportNotesBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.personalNotes, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'muhaqqiq_notes.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير الملاحظات بصيغة JSON.', 'success');
+    });
+
+    // ===================== YOUTUBE COURSES & 4-LAYER STUDIO =====================
+    const YT_TRACKS = [
+      { title: 'التحقيق الجنائي ومسرح الجريمة', desc: 'قواعد فحص المسرح، سلسلة الأدلة، والمذكرات القضائية.', icon: 'search', color: 'text-dossier-gold', query: 'كورس التحقيق الجنائي ومسرح الجريمة كامل' },
+      { title: 'كشف الكذب ولغة الجسد', desc: 'مقابلات SUE، التحليل اللفظي، والتناقضات الزمنية.', icon: 'eye', color: 'text-rose-400', query: 'كورس كشف الكذب ولغة الجسد في التحقيق' },
+      { title: 'الاستجواب المعرفي ومبادئ مينديز', desc: 'نموذج PEACE، بناء الألفة، والمقابلة غير القسرية.', icon: 'message-square', color: 'text-sky-400', query: 'PEACE model investigative interviewing Mendez principles' },
+      { title: 'علم النفس الجنائي والأنماط', desc: 'تحليل الدوافع، السيكوباتية، وتفكيك التطرف.', icon: 'brain', color: 'text-emerald-400', query: 'كورس علم النفس الجنائي وتحليل الشخصيات' },
+      { title: 'الطب الشرعي وفحص DNA', desc: 'أسباب الوفاة التشريحية، البصمات، وآثار المواد.', icon: 'dna', color: 'text-cyan-400', query: 'كورس الطب الشرعي وتحليل DNA الجنائي' },
+      { title: 'مكافحة غسيل الأموال والتمويل', desc: 'التحقيق المالي، التجارة كغطاء، وتتبع الأصول.', icon: 'landmark', color: 'text-amber-400', query: 'كورس التحقيق المالي ومكافحة غسل الأموال' },
+      { title: 'OSINT والتحري الرقمي', desc: 'المصادر المفتوحة، التحقق من الفيديوهات، والبحث العكسي.', icon: 'globe', color: 'text-indigo-400', query: 'كورس OSINT الاستخبارات مفتوحة المصدر' },
+      { title: 'قصص قضايا جنائية محللة', desc: 'دراسات حالة عربية وعالمية ودروس التحقيق.', icon: 'book-open', color: 'text-pink-400', query: 'تحليل قضايا جنائية حقيقية وثائقي تحقيقات' }
+    ];
+
+    const OFFICIAL_VIDEOS = [
+      {
+        id: 'ep01',
+        title: 'بودكاست المحقق — الحلقة 01: البنية التحتية للتحقيق وإرث ما قبل 2003',
+        channel: 'منصة أوكي (OK) — اللواء د. ضياء حسين ساهي الكناني',
+        category: 'بودكاست المحقق',
+        duration: '54:59',
+        date: '2025-12-27',
+        url: 'https://www.youtube.com/watch?v=zenegAF5FMk',
+        story: 'رحلة التحقيق الجنائي في العراق قبل 2003: راتب ضابط الشرطة لم يتجاوز 5 دولارات، مع اكتظاظ +8,000 موقوف مقابل 63 في فرنسا، وواقعة ليلة سقوط بغداد وموقف تسفيرات الفضيلية، ثم تأسيس مديرية الجرائم الكبرى (MCU) في العامرية أيار 2003.',
+        summary: 'تُشخّص الحلقة اختلال توزيع الموارد بين الأمن السياسي والشرطة الجنائية، ودور العرف العشائري وسوق مريدي، وخطورة مادة الاشتباه 502 التي تقلب منطق الإثبات إلى «الاعتقال أولاً ثم البحث عن الدليل».',
+        cue: 'الدلالة النفسية: الإنهاك المزمن والمقارنة المؤسساتية يضعفان النزاهة، كما يخلق «الاعتقال للاشتباه» انحيازاً تأكيدياً يجعل المحقق يفسّر توتر البريء كدليل إدانة.',
+        forensic: 'القاعدة الجنائية: التحري السري وجمع الدليل المادي قبل القبض بسقف 24–48 ساعة، مع توثيق الاستجواب بالكاميرات وفصل التحقيق القضائي عن الضبط الإداري.'
+      },
+      {
+        id: 'ep02',
+        title: 'بودكاست المحقق — الحلقة 02: انهيار الدولة، صعود الزرقاوي، والاستجواب النفسي',
+        channel: 'منصة أوكي (OK) — اللواء د. ضياء حسين ساهي الكناني',
+        category: 'بودكاست المحقق',
+        duration: '48:14',
+        date: '2026-01-03',
+        url: 'https://www.youtube.com/watch?v=pKgeO3F3_70',
+        story: 'تفكيك سيرة الزرقاوي من الزرقاء إلى العراق، وتوثيق مسار الموصل وتلعفر الموازي بقيادة عبد الهادي العراقي، مع قصة جلسة ليلية مع انتحاري باليوسفية ومسارح التفجيرات الكبرى (2003–2004).',
+        summary: 'توضح الحلقة الفرق الدقيق بين الفصائل المسلحة والقاعدة، وآلية التمويل الذاتي قبل البيعة، وتطور الأدلة الجنائية في العراق عبر الرسم الجنائي وفحص أشلاء وDNA المقود.',
+        cue: 'الدلالة النفسية: نموذج «المتحوّل الإجرامي–المتطرف» وعقدة التعويض المفرط يولّدان التوحّش الاستعراضي، بينما يكشف «الاختطاف العاطفي السريع» حاجة الشباب لمشروع مناصحة فكري.',
+        forensic: 'القاعدة الجنائية: فحص بقايا الأنسجة وDNA المقود (الستيرن) مع بصمة المواد المتفجرة (خياطة سمنت + يوريا) يربط التنفيذ بالمخطط الحقيقي.'
+      },
+      {
+        id: 'ep03',
+        title: 'بودكاست المحقق — الحلقة 03: الدبلوماسية الاستخباراتية، حكومة الظل، وخطف الدبلوماسيين',
+        channel: 'منصة أوكي (OK) — اللواء د. ضياء حسين ساهي الكناني',
+        category: 'بودكاست المحقق',
+        duration: '01:06:36',
+        date: '2026-01-11',
+        url: 'https://www.youtube.com/watch?v=HgBvagzs8as',
+        story: 'مواجهة رئيس المخابرات السورية علي مملوك بوثائق وبريد ولاية الأنبار بعد اعتقال +80 قيادياً، وحكومة الظل ذات الوزارات الخمس، والتحقيق المقارن في خطف السفير المصري مقابل الروس، ثم نهاية نعمان الزيدي بسيطرة بدائية.',
+        summary: 'تكشف الحلقة عقيدة اللامركزية في التنفيذ، وقصة وسام عبد زيد، والإنذار الاستخباراتي المبكر لسقوط الموصل عام 2012 الذي بُني على دمج إشارة ميدانية صغيرة مع السياق السياسي.',
+        cue: 'الدلالة النفسية: «الإنكار المؤسساتي» يرفض الدليل المادي لتجنب التبعات، فيما تكشف «مفارقة الإخفاء المفرط» والذعر لدى المطارد تناقضه أمام أبسط تدقيق.',
+        forensic: 'القاعدة الجنائية: التحقق المزدوج (البصمات + التعرف البصري) قبل أي إعلان رسمي، وكسر الروتين اليومي للشخصيات المحمية، وقاعدة «يبالغون بس ما يكذبون» لقراءة تقارير الخصم.'
+      },
+      {
+        id: 'ep04',
+        title: 'بودكاست المحقق — الحلقة 04: العقول المدبرة وحرب العقول داخل غرف التحقيق',
+        channel: 'منصة أوكي (OK) — اللواء د. ضياء حسين ساهي الكناني',
+        category: 'بودكاست المحقق',
+        duration: '53:18',
+        date: '2026-01-17',
+        url: 'https://www.youtube.com/watch?v=hndQSiqMT4c',
+        story: 'من اعتقال «القاضي الأعمى» باليوسفية إلى اللابتوب وDNA الزرقاوي وصبر مراقبة الطالباني حتى هبهب، مروراً بمناف الراوي (والي بغداد) وكسر تضليل أبو طارق الجزائري الذي تحدّث العراقية بطلاقة.',
+        summary: 'تفكّك الحلقة اقتصاد الإرهاب الذاتي (كلفة تفجير الخارجية 120 ألف دولار من الصيرفات والابتزاز)، وتقارن بين الصبر الاستخباراتي والمداهمة المتسرعة، وتحذّر من خلط القيادات بالسجناء العاديين.',
+        cue: 'الدلالة النفسية: نظرية «الصدمة الإيجابية العكسية» (وليمة العشاء مع شقيق مناف) عطّلت دفاعات المتهم وفتحت اعترافاً كاملاً، فيما أسقطت بيانات البطاقة التموينية وهم التفوق الذهني لدى الجزائري.',
+        forensic: 'القاعدة الجنائية: دمج قواعد البيانات المدنية داخل غرف التحقيق، والتحليل الجنائي العكسي لفيديوهات الدعاية، وعزل القيادات الخطرة داخل المواقف والسجون.'
+      },
+      {
+        id: 'ep05',
+        title: 'بودكاست المحقق — الحلقة 05: أبو غريب، سامراء، العميل المزدوج، وإنذار «خزائن الأرض»',
+        channel: 'منصة أوكي (OK) — اللواء د. ضياء حسين ساهي الكناني',
+        category: 'بودكاست المحقق',
+        duration: '01:07:18',
+        date: '2026-03-07',
+        url: 'https://www.youtube.com/watch?v=27E1HT54kBk',
+        story: 'إحباط مخطط اقتحام سجن أبو غريب (2010)، والتشريح الفني لتفجير مرقد سامراء واسترداد الخزينة، وعملية «العميل المزدوج» الأخطر بتعقب المادة المشعة، وختاماً التصحيح الذاتي لتوأم مناف الراوي «الحكم».',
+        summary: 'تضع الحلقة 8 اختناقات قضائية تعيق حسم الدعاوى، وتشرح التمويل القائم على التجارة (معرض سيارات سامراء بـ 300 ألف دولار)، وتطلق إنذار «خزائن الأرض» والتمكين الثاني.',
+        cue: 'الدلالة النفسية: «التصحيح الاستدراكي الطوعي» لتبرئة شخص غير متورط (الحكم) أقوى قرينة على النزاهة المعرفية، بينما يكشف «الهدوء الميداني المريب» مرحلة تجميع صامت لا نهاية التهديد.',
+        forensic: 'القاعدة الجنائية: «ليس المهم اعتراف المتهم، المهم كيفية بناء القضية»، ومأسسة الغطاء القضائي السري للمصادر، وربط المذكرات الكامنة بالجوازات والمنافذ القانونية.'
+      }
+    ];
+
+    function buildSeededLibrary() {
+      const archiveAsVideos = ARCHIVE_NOTES.map(n => {
+        const epNum = n.ep.replace('ح', '0');
+        const matchedEp = OFFICIAL_VIDEOS.find(v => v.id === 'ep' + epNum);
+        const catMap = { threat: 'تحقيق جنائي', tactic: 'كشف الكذب', forensic: 'طب شرعي وDNA', gap: 'تحقيق جنائي' };
+        return {
+          id: 'arc_' + n.id,
+          title: `${n.title} (${n.ep} | ${n.time})`,
+          channel: 'أرشيف بودكاست المحقق — موثق زمنياً',
+          category: catMap[n.cat] || 'تحقيق جنائي',
+          duration: n.time,
+          date: matchedEp ? matchedEp.date : '2026',
+          url: matchedEp ? matchedEp.url : 'https://www.youtube.com/results?search_query=بودكاست+المحقق+ضياء+حسين+ساهي',
+          story: `واقعة موثقة ضمن الحلقة (${n.ep}) في التوقيت ${n.time} من شهادة اللواء ضياء حسين ساهي الكناني.`,
+          summary: n.text,
+          cue: n.cat === 'tactic' ? 'تركّز الحالة على قراءة الدافع النفسي، التناقض السلوكي، أو أسلوب الاستجواب الذكي.' : 'تمثّل مؤشراً مؤسساتياً أو أمنياً يجب ربطه بالسياق الكلي لمنع تكرار الخطأ.',
+          forensic: 'استخدمها كدراسة حالة للمقارنة مع المعايير الدولية (Méndez & PEACE وSUE ومبدأ لوكارد).'
+        };
+      });
+      return [...OFFICIAL_VIDEOS, ...state.customVideos, ...archiveAsVideos];
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('light-mode', state.lightMode);
+      const label = document.getElementById('themeToggleLabel');
+      const iconBtn = document.getElementById('themeToggleBtn');
+      if (label) label.textContent = state.lightMode ? 'وضع ليلي' : 'وضع نهاري';
+      if (iconBtn) {
+        const svg = iconBtn.querySelector('i');
+        if (svg) svg.setAttribute('data-lucide', state.lightMode ? 'moon' : 'sun');
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.lightMode = !state.lightMode;
+      persist();
+      applyTheme();
+      showToast(state.lightMode ? 'تم تفعيل وضع القراءة النهاري الدافئ.' : 'تم تفعيل الوضع الليلي المريح للعين.', 'gold');
+    });
+
+    function renderYtTracks() {
+      const grid = document.getElementById('ytTracksGrid');
+      if (!grid) return;
+      grid.innerHTML = YT_TRACKS.map(t => {
+        const href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(t.query);
+        return `
+          <a href="${href}" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-dossier-card border border-dossier-border p-4 flex items-start gap-3 card-hover group">
+            <div class="w-9 h-9 rounded-lg bg-dossier-bg border border-dossier-border flex items-center justify-center shrink-0">
+              <i data-lucide="${t.icon}" class="w-4 h-4 ${t.color}"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold text-white group-hover:text-dossier-gold transition leading-snug">${t.title}</div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${t.desc}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function launchCustomYtSearch() {
+      const q = (document.getElementById('ytCustomSearchInput').value || '').trim();
+      if (!q) {
+        showToast('اكتب موضوع الكورس أو القضية للبحث في يوتيوب.', 'danger');
+        return;
+      }
+      window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(q), '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('ytCustomSearchBtn').addEventListener('click', launchCustomYtSearch);
+    document.getElementById('ytCustomSearchInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') launchCustomYtSearch();
+    });
+
+    function getFilteredVideos() {
+      const all = buildSeededLibrary();
+      const q = (document.getElementById('ytLibSearch').value || '').trim().toLowerCase();
+      const cat = document.getElementById('ytLibCategory').value;
+      return all.filter(v => {
+        if (state.ytFavOnly && !state.ytFavs[v.id]) return false;
+        if (cat !== 'all' && v.category !== cat) return false;
+        if (!q) return true;
+        return [v.title, v.channel, v.category, v.story, v.summary, v.cue, v.forensic]
+          .some(field => String(field || '').toLowerCase().includes(q));
+      });
+    }
+
+    function toggleYtFav(id) {
+      if (state.ytFavs[id]) delete state.ytFavs[id];
+      else state.ytFavs[id] = true;
+      persist();
+      renderYtLibrary();
+    }
+
+    function openVideoReader(id) {
+      const v = buildSeededLibrary().find(x => x.id === id);
+      if (!v) return;
+      const body = document.getElementById('readerModalBody');
+      body.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-dossier-border pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-dossier-gold font-bold">${escapeHtml(v.category)}</span>
+              ${v.duration ? `<span class="text-slate-400 font-en">${escapeHtml(v.duration)}</span>` : ''}
+              ${v.date ? `<span class="text-slate-500 font-en">${escapeHtml(v.date)}</span>` : ''}
+            </div>
+            <h3 class="text-lg font-extrabold text-white leading-snug">${escapeHtml(v.title)}</h3>
+            <div class="text-xs text-slate-400">${escapeHtml(v.channel || '')}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${v.url ? `<a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5 transition"><i data-lucide="youtube" class="w-3.5 h-3.5"></i> فتح بيوتيوب</a>` : ''}
+            <button onclick="closeVideoReader()" class="px-3 py-1.5 rounded-lg bg-dossier-bg border border-dossier-border text-xs text-slate-300 hover:text-white">إغلاق</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-dossier-bg/80 border border-amber-500/30 p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-amber-300">1. القصة (Story / Case)</div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(v.story || 'غير مضافة بعد')}</p>
+          </div>
+          <div class="rounded-xl bg-dossier-bg/80 border border-sky-500/30 p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-sky-300">2. الملخص (Summary)</div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(v.summary || 'غير مضاف بعد')}</p>
+          </div>
+          <div class="rounded-xl bg-dossier-bg/80 border border-rose-500/30 p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-rose-300">3. كشف الدلالة ولغة الجسد (Body Language &amp; Cue)</div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(v.cue || 'غير مضافة بعد')}</p>
+          </div>
+          <div class="rounded-xl bg-dossier-bg/80 border border-emerald-500/30 p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-emerald-300">4. التحقيق الجنائي (Forensic Takeaway)</div>
+            <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(v.forensic || 'غير مضاف بعد')}</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('readerModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeVideoReader() {
+      document.getElementById('readerModal').classList.add('hidden');
+    }
+
+    document.getElementById('readerModal').addEventListener('click', e => {
+      if (e.target.id === 'readerModal') closeVideoReader();
+    });
+
+    function deleteCustomVideo(id) {
+      state.customVideos = state.customVideos.filter(v => v.id !== id);
+      delete state.ytFavs[id];
+      persist();
+      renderYtLibrary();
+      showToast('تم حذف الفيديو من المكتبة.', 'gold');
+    }
+
+    function renderYtLibrary() {
+      const totalAll = buildSeededLibrary().length;
+      document.getElementById('ytTotalCount').textContent = totalAll;
+      const filtered = getFilteredVideos();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.ytPerPage));
+      if (state.ytPage > totalPages) state.ytPage = totalPages;
+      const start = (state.ytPage - 1) * state.ytPerPage;
+      const pageItems = filtered.slice(start, start + state.ytPerPage);
+
+      const grid = document.getElementById('ytLibraryGrid');
+      if (!pageItems.length) {
+        grid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-dashed border-dossier-border p-10 text-center text-sm text-slate-400">لا توجد فيديوهات مطابقة للبحث أو التصنيف المحدد.</div>`;
+      } else {
+        grid.innerHTML = pageItems.map(v => {
+          const isFav = !!state.ytFavs[v.id];
+          const isCustom = String(v.id).startsWith('cv_');
+          return `
+            <div class="rounded-2xl bg-dossier-card border border-dossier-border p-4 sm:p-5 flex flex-col justify-between gap-3 card-hover">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="px-2.5 py-0.5 rounded-full font-bold bg-amber-500/15 text-dossier-gold border border-amber-500/25">${escapeHtml(v.category)}</span>
+                  <div class="flex items-center gap-2">
+                    ${v.duration ? `<span class="text-slate-400 font-en">${escapeHtml(v.duration)}</span>` : ''}
+                    <button onclick="toggleYtFav('${escapeHtml(v.id)}')" title="مفضلة" class="p-1 rounded hover:bg-slate-800 transition ${isFav ? 'text-amber-400' : 'text-slate-500'}">
+                      <i data-lucide="star" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+                <h4 class="font-bold text-white text-sm leading-snug">${escapeHtml(v.title)}</h4>
+                <div class="grid grid-cols-1 gap-1.5 text-xs">
+                  <p class="text-slate-300 line-clamp-2"><strong class="text-amber-300">القصة:</strong> ${escapeHtml(v.story)}</p>
+                  <p class="text-slate-300 line-clamp-2"><strong class="text-sky-300">الملخص:</strong> ${escapeHtml(v.summary)}</p>
+                  <p class="text-slate-300 line-clamp-2"><strong class="text-rose-300">الدلالة:</strong> ${escapeHtml(v.cue)}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-dossier-border/60">
+                <div class="flex items-center gap-2">
+                  <button onclick="openVideoReader('${escapeHtml(v.id)}')" class="px-3 py-1.5 rounded-lg bg-dossier-gold/20 hover:bg-dossier-gold/30 text-dossier-gold text-xs font-bold transition">قراءة التحقيق الكامل</button>
+                  ${v.url ? `<a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-dossier-bg hover:bg-slate-800 border border-dossier-border text-xs text-slate-200 flex items-center gap-1 transition"><i data-lucide="external-link" class="w-3 h-3"></i> يوتيوب</a>` : ''}
+                </div>
+                ${isCustom ? `<button onclick="deleteCustomVideo('${escapeHtml(v.id)}')" class="text-[11px] text-rose-400 hover:text-rose-300">حذف</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const pag = document.getElementById('ytPagination');
+      if (totalPages <= 1) {
+        pag.innerHTML = '';
+      } else {
+        pag.innerHTML = `
+          <button onclick="setYtPage(${Math.max(1, state.ytPage - 1)})" class="px-3 py-1.5 rounded-lg bg-dossier-card border border-dossier-border text-xs font-bold text-slate-200 hover:border-dossier-gold">السابق</button>
+          <span class="px-3 py-1.5 text-xs text-slate-400 font-en">صفحة ${state.ytPage} من ${totalPages} (${filtered.length} عنصر)</span>
+          <button onclick="setYtPage(${Math.min(totalPages, state.ytPage + 1)})" class="px-3 py-1.5 rounded-lg bg-dossier-card border border-dossier-border text-xs font-bold text-slate-200 hover:border-dossier-gold">التالي</button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function setYtPage(p) {
+      state.ytPage = p;
+      renderYtLibrary();
+    }
+
+    document.getElementById('ytLibSearch').addEventListener('input', () => { state.ytPage = 1; renderYtLibrary(); });
+    document.getElementById('ytLibCategory').addEventListener('change', () => { state.ytPage = 1; renderYtLibrary(); });
+    document.getElementById('ytFavFilterBtn').addEventListener('click', (e) => {
+      state.ytFavOnly = !state.ytFavOnly;
+      state.ytPage = 1;
+      e.currentTarget.className = state.ytFavOnly
+        ? 'px-3 py-1.5 rounded-lg bg-amber-500/20 border border-dossier-gold text-xs font-bold text-dossier-gold flex items-center gap-1.5 transition'
+        : 'px-3 py-1.5 rounded-lg bg-dossier-bg border border-dossier-border text-xs font-bold text-slate-300 hover:border-dossier-gold flex items-center gap-1.5 transition';
+      renderYtLibrary();
+    });
+
+    // Add video modal
+    document.getElementById('openAddVideoBtn').addEventListener('click', () => {
+      document.getElementById('addVideoModal').classList.remove('hidden');
+      lucide.createIcons();
+    });
+    document.getElementById('closeAddVideoBtn').addEventListener('click', () => {
+      document.getElementById('addVideoModal').classList.add('hidden');
+    });
+    document.getElementById('addVideoModal').addEventListener('click', e => {
+      if (e.target.id === 'addVideoModal') document.getElementById('addVideoModal').classList.add('hidden');
+    });
+
+        const STORAGE_KEY_API = 'muhaqqiq_gemini_key_v1';
+    try {
+      const savedKey = localStorage.getItem(STORAGE_KEY_API) || '';
+      const keyInput = document.getElementById('vmApiKey');
+      if (keyInput && savedKey) keyInput.value = savedKey;
+    } catch (e) {}
+
+    document.getElementById('toggleManualBtn').addEventListener('click', () => {
+      document.getElementById('manualTranscriptBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('copyPromptForChatBtn').addEventListener('click', () => {
+      const url = (document.getElementById('vmUrl').value || '').trim();
+      const title = (document.getElementById('vmTitle').value || '').trim();
+      if (!url && !title) {
+        showToast('الصق رابط اليوتيوب أولاً ثم اضغط نسخ.', 'danger');
+        return;
+      }
+      const promptText = `حلل هذا الفيديو بنفس ترتيب تطبيق مختبر المحقق وأرجع النتيجة بصيغة JSON جاهزة للاستيراد (قائمة فيها عنصر واحد بالحقول: title, url, category, channel, duration, story, summary, cue, forensic) مع تحليل عميق للقصة والملخص وكشف الدلالة ولغة الجسد (Body Language) والتحقيق الجنائي:\nالرابط: ${url || 'غير مذكور'}${title ? '\nالعنوان: ' + title : ''}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).then(() => {
+          showToast('تم نسخ الأمر! الصقه في الدردشة وسأحلّله لك بالكامل.', 'success');
+        }).catch(() => fallbackCopy(promptText));
+      } else {
+        fallbackCopy(promptText);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ الأمر! الصقه في الدردشة وسأحلّله لك بالكامل.', 'success');
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي، انسخ الرابط يدوياً وأرسله في الدردشة.', 'danger');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('aiAnalyzeLinkBtn').addEventListener('click', async () => {
+      const url = (document.getElementById('vmUrl').value || '').trim();
+      const titleHint = (document.getElementById('vmTitle').value || '').trim();
+      const apiKey = (document.getElementById('vmApiKey').value || '').trim();
+      const statusEl = document.getElementById('aiAnalyzeStatus');
+      const btn = document.getElementById('aiAnalyzeLinkBtn');
+
+      if (!url) {
+        showToast('الصق رابط اليوتيوب أولاً.', 'danger');
+        return;
+      }
+      btn.disabled = true;
+      const oldText = btn.innerHTML;
+      btn.innerHTML = 'جاري التحليل...';
+      statusEl.className = 'text-[11px] rounded-lg px-3 py-2 border border-sky-500/40 bg-sky-500/10 text-sky-200';
+      statusEl.textContent = 'جاري إرسال الرابط وتحليل القصة ولغة الجسد والتحقيق الجنائي...';
+      statusEl.classList.remove('hidden');
+
+      const fillParsed = (parsed) => {
+        if (parsed.title && !document.getElementById('vmTitle').value.trim()) document.getElementById('vmTitle').value = parsed.title;
+        if (parsed.channel) document.getElementById('vmChannel').value = parsed.channel;
+        if (parsed.duration) document.getElementById('vmDuration').value = parsed.duration;
+        if (parsed.story) document.getElementById('vmStory').value = parsed.story;
+        if (parsed.summary) document.getElementById('vmSummary').value = parsed.summary;
+        if (parsed.cue) document.getElementById('vmCue').value = parsed.cue;
+        if (parsed.forensic) document.getElementById('vmForensic').value = parsed.forensic;
+      };
+
+      try {
+        // 1) Public Serverless mode (Vercel /api/analyze — no key required from users)
+        let parsed = null;
+        let serverError = null;
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          try {
+            const sRes = await fetch('/api/analyze', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url, titleHint })
+            });
+            const sData = await sRes.json().catch(() => ({}));
+            if (sRes.ok && (sData.story || sData.summary || sData.cue || sData.forensic)) {
+              parsed = sData;
+            } else if (sRes.status !== 404) {
+              serverError = sData.error || ('HTTP ' + sRes.status);
+            }
+          } catch (e) {
+            // Fall through to optional local key if present
+          }
+        }
+
+        // 2) Optional fallback: user-supplied key for local offline testing
+        if (!parsed && apiKey) {
+          try { localStorage.setItem(STORAGE_KEY_API, apiKey); } catch (e) {}
+          const prompt = `أنت محلل جنائي وخبير لغة جسد وعلم نفس تحقيقي. حلل فيديو اليوتيوب التالي باللغة العربية الفصيحة المبسّطة، وأعد JSON فقط بدون أي نص خارجه أو علامات markdown:
+{"title":"عنوان واضح للفيديو","channel":"اسم القناة إن عُرف","duration":"","category":"تحقيق جنائي","story":"ملخص قصصي مشوّق لما يحدث أو يُناقش في الفيديو","summary":"أهم 3 نقاط مركّزة","cue":"كشف الدلالة النفسية والمغالطات ومؤشرات لغة الجسد (Body Language) المحتملة أو المرصودة مع التوضيح العلمي","forensic":"الدليل المادي أو الثغرة التحقيقية والقاعدة العملية المستخلصة"}
+الرابط: ${url}
+${titleHint ? 'عنوان مساعد: ' + titleHint : ''}`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          parsed = JSON.parse(cleaned);
+        }
+
+        if (!parsed) {
+          if (serverError) throw new Error(serverError);
+          statusEl.className = 'text-[11px] rounded-lg px-3 py-2 border border-amber-500/40 bg-amber-500/10 text-amber-200';
+          statusEl.textContent = 'الخدمة السحابية غير مفعلة هنا بعد؛ أدخل مفتاح Gemini API (للتجربة المحلية) أو اضغط «نسخ أمر التحليل الفوري للدردشة».';
+          return;
+        }
+
+        fillParsed(parsed);
+        statusEl.className = 'text-[11px] rounded-lg px-3 py-2 border border-emerald-500/40 bg-emerald-500/10 text-emerald-200';
+        statusEl.textContent = '✓ تم التحليل وتعبئة جميع الحقول تلقائياً! راجع النتيجة ثم اضغط «حفظ في المكتبة».';
+        showToast('اكتمل التحليل التلقائي للرابط!', 'success');
+      } catch (err) {
+        statusEl.className = 'text-[11px] rounded-lg px-3 py-2 border border-rose-500/40 bg-rose-500/10 text-rose-200';
+        statusEl.textContent = 'تعذر التحليل التلقائي: ' + (err && err.message ? err.message : 'تحقق من الاتصال أو من الحد اليومي المجاني.');
+        showToast('تعذر التحليل التلقائي مؤقتاً.', 'danger');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldText;
+        lucide.createIcons();
+      }
+    });
+
+    document.getElementById('autoExtractBtn').addEventListener('click', () => {
+      const txt = (document.getElementById('vmTranscript').value || '').trim();
+      if (!txt) {
+        showToast('الصق نص التفريغ أو الملاحظات أولاً.', 'danger');
+        return;
+      }
+      const chunks = txt.split(/[\n.!؟]+/).map(x => x.trim()).filter(Boolean);
+      const q1 = Math.max(1, Math.ceil(chunks.length / 4));
+      document.getElementById('vmStory').value = chunks.slice(0, q1).join('. ') || txt.slice(0, 220);
+      document.getElementById('vmSummary').value = chunks.slice(q1, q1 * 2).join('. ') || chunks.slice(0, 2).join('. ');
+      document.getElementById('vmCue').value = chunks.slice(q1 * 2, q1 * 3).join('. ') || 'راقب التناقض بين الادعاء والدليل أو الإشارات الزمنية والنفسية.';
+      document.getElementById('vmForensic').value = chunks.slice(q1 * 3).join('. ') || 'طبّق التحقق المزدوج واربط الفرضية بدليل مادي قابل للصمود أمام القضاء.';
+      showToast('تم توزيع النص على الطبقات الـ 4 — تقدر تعدّل قبل الحفظ.', 'success');
+    });
+
+    document.getElementById('saveVideoBtn').addEventListener('click', () => {
+      const title = document.getElementById('vmTitle').value.trim();
+      if (!title) {
+        showToast('عنوان الفيديو مطلوب.', 'danger');
+        return;
+      }
+      state.customVideos.unshift({
+        id: 'cv_' + Date.now(),
+        title,
+        url: document.getElementById('vmUrl').value.trim(),
+        category: document.getElementById('vmCategory').value,
+        channel: document.getElementById('vmChannel').value.trim() || 'إضافة شخصية',
+        duration: document.getElementById('vmDuration').value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        story: document.getElementById('vmStory').value.trim() || 'لم تُضف قصة بعد.',
+        summary: document.getElementById('vmSummary').value.trim() || 'لم يُضف ملخص بعد.',
+        cue: document.getElementById('vmCue').value.trim() || 'لم تُضف دلالة بعد.',
+        forensic: document.getElementById('vmForensic').value.trim() || 'لم يُضف تحليل جنائي بعد.'
+      });
+      persist();
+      ['vmTitle', 'vmUrl', 'vmChannel', 'vmDuration', 'vmTranscript', 'vmStory', 'vmSummary', 'vmCue', 'vmForensic']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('addVideoModal').classList.add('hidden');
+      state.ytPage = 1;
+      renderYtLibrary();
+      showToast('تمت إضافة الفيديو إلى المكتبة بنجاح!', 'success');
+    });
+
+    // Bulk CSV / JSON import
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQ = !inQ;
+        else if (ch === ',' && !inQ) { res.push(cur); cur = ''; }
+        else cur += ch;
+      }
+      res.push(cur);
+      return res;
+    }
+
+    document.getElementById('bulkImportInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const text = String(ev.target.result || '');
+          let added = 0;
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const arr = JSON.parse(text);
+            if (!Array.isArray(arr)) throw new Error('JSON must be array');
+            arr.forEach((item, idx) => {
+              if (!item.title) return;
+              state.customVideos.push({
+                id: 'cv_' + Date.now() + '_' + idx,
+                title: String(item.title),
+                url: String(item.url || ''),
+                category: String(item.category || 'كورسات عامة'),
+                channel: String(item.channel || 'مستورد'),
+                duration: String(item.duration || ''),
+                date: String(item.date || ''),
+                story: String(item.story || ''),
+                summary: String(item.summary || ''),
+                cue: String(item.cue || ''),
+                forensic: String(item.forensic || '')
+              });
+              added++;
+            });
+          } else {
+            const lines = text.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) throw new Error('CSV empty');
+            const headers = parseCsvLine(lines[0]).map(h => h.trim().toLowerCase());
+            for (let i = 1; i < lines.length; i++) {
+              const cols = parseCsvLine(lines[i]);
+              const get = k => {
+                const idx = headers.indexOf(k);
+                return idx >= 0 ? (cols[idx] || '').trim() : '';
+              };
+              const title = get('title') || cols[0] || '';
+              if (!title) continue;
+              state.customVideos.push({
+                id: 'cv_' + Date.now() + '_' + i,
+                title,
+                url: get('url'),
+                category: get('category') || 'كورسات عامة',
+                channel: get('channel') || 'مستورد',
+                duration: get('duration'),
+                date: get('date'),
+                story: get('story'),
+                summary: get('summary'),
+                cue: get('cue'),
+                forensic: get('forensic')
+              });
+              added++;
+            }
+          }
+          persist();
+          renderYtLibrary();
+          showToast(`تم استيراد ${added} فيديو إلى المكتبة بنجاح.`, 'success');
+        } catch (err) {
+          showToast('صيغة الملف غير صحيحة. استخدم قالب CSV أو JSON.', 'danger');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    document.getElementById('ytDownloadTemplateBtn').addEventListener('click', () => {
+      const csv = 'title,url,category,channel,duration,date,story,summary,cue,forensic\n"مثال: تحليل قضية رقم 1","https://www.youtube.com/watch?v=zenegAF5FMk","تحقيق جنائي","قناة تجريبية","30:00","2026-12-19","وصف القصة","الملخص الأساسي","كشف الدلالة النفسية","القاعدة الجنائية المستخلصة"\n';
+      const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'muhaqqiq_youtube_template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل قالب CSV الجاهز لآلاف الفيديوهات.', 'success');
+    });
+
+    document.getElementById('ytExportLibBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(buildSeededLibrary(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'muhaqqiq_full_library.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير المكتبة الكاملة بصيغة JSON.', 'success');
+    });
+
+    // ===================== INIT =====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateHeaderStats();
+      initCharts();
+      renderYtTracks();
+      renderYtLibrary();
+      renderCaseSelector();
+      renderActiveCase();
+      updateLiarAccuracy();
+      renderLiarChallenge();
+      renderLieRules();
+      renderPsychQuiz();
+      renderArchetypes();
+      renderArchive();
+      renderProtocols();
+      renderGlobalSources();
+      renderPersonalNotes();
+      switchTab('overview');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
